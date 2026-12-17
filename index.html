@@ -428,16 +428,39 @@ function pro(){
  <p class="footnote">ATM Digital Solutions & Services · Learn • Collaborate • Achieve.</p>`,'more')}
 
 function archive(){
- view(`${head('Past-question archive','home')}<div class="vault"><span class="pill">HISTORICAL QUESTION LIBRARY</span><strong>JAMB • WAEC • NECO</strong><span>Find papers by exam, year and subject as verified collections become available.</span></div>
- <label for="archiveExam">Examination</label><select id="archiveExam"><option>JAMB UTME</option><option>WAEC WASSCE</option><option>NECO SSCE</option><option>NABTEB</option></select>
+ const resources={
+  'JAMB UTME':[
+   ['StudentFirst JAMB past-question PDFs','https://studentfirst.ng/jamb/past-questions-pdf','PDF collections by subject; year availability varies.'],
+   ['StudentFirst JAMB question library','https://studentfirst.ng/jamb','Browse JAMB resources by subject and year.'],
+   ['Skolra JAMB CBT practice','https://skolra.ng/jamb-past-questions','Third-party online question bank and CBT practice.']
+  ],
+  'WAEC WASSCE':[
+   ['Skolra WAEC past questions','https://skolra.ng/waec-past-questions','Third-party WAEC objective-question practice; coverage varies by subject and year.'],
+   ['StudentFirst study resources','https://studentfirst.ng/','Browse available WAEC and other examination study resources.'],
+   ['WAEC official website','https://www.waecnigeria.org/','Official examination information and announcements.']
+  ],
+  'NECO SSCE':[
+   ['Skolra NECO past questions','https://skolra.ng/neco-past-questions','Third-party NECO question bank; check the years available for each subject.'],
+   ['NECO official website','https://neco.gov.ng/','Official examination information and announcements.']
+  ],
+  'NABTEB':[
+   ['NABTEB official website','https://nabteb.gov.ng/','Official examination information and announcements.']
+  ]
+ };
+ const exam=$('#archiveExam')?.value||'JAMB UTME';
+ const cards=(resources[exam]||[]).map(([name,url,desc])=>`<div class="card"><b>${name}</b><p class="muted">${desc}</p><a class="linkbtn soft" href="${url}" target="_blank" rel="noopener noreferrer">Open resource ↗</a></div>`).join('');
+ view(`${head('Past-question archive','home')}
+ <div class="vault"><span class="pill">PAST-QUESTION CENTRE</span><strong>JAMB • WAEC • NECO • NABTEB</strong><span>Find external study resources and request verified papers for the ATM library.</span></div>
+ <label for="archiveExam">Examination</label><select id="archiveExam">${['JAMB UTME','WAEC WASSCE','NECO SSCE','NABTEB'].map(x=>`<option ${x===exam?'selected':''}>${x}</option>`).join('')}</select>
  <label for="archiveYear">Year</label><select id="archiveYear">${Array.from({length:49},(_,i)=>2026-i).map(y=>`<option value="${y}">${y}</option>`).join('')}</select>
  <label for="archiveSubject">Subject</label><select id="archiveSubject">${SUBS.map(x=>`<option>${x}</option>`).join('')}</select>
- <div class="notice"><b>Archive status: Not yet populated.</b><br>No verified past-paper files have been licensed or supplied for this year and subject. We will not invent questions or present practice questions as genuine past papers.</div>
- <button class="main" data-act="requestPaper">Request this paper</button>
- <h3>Start practising now</h3><p class="muted">Use the available original ATM practice bank while the historical archive is being built.</p><button class="wide" data-go="practice">Open practice questions</button>
- <h3>Official exam information</h3>${link('https://www.jamb.gov.ng/','JAMB official website','soft')}
- <p class="footnote">Historical availability differs by examination, subject and year. Each paper will show its source, permission status and verification before publication.</p>`,'home')
+ <h3>Study resources for ${exam}</h3><div class="stack">${cards}</div>
+ <div class="notice"><b>About the ATM offline archive</b><br>The ATM question bank currently contains original practice questions. It does not yet contain verified, licensed historical papers. External links open independent third-party websites; their content, availability and pricing are controlled by those providers. ATM is not affiliated with or endorsed by JAMB, WAEC, NECO or NABTEB.</div>
+ <button class="main" data-act="requestPaper">Request this paper for the ATM library</button>
+ <h3>Practise inside ATM Master</h3><p class="muted">Continue with the available original ATM questions while verified past papers are being sourced.</p><button class="wide" data-go="practice">Open ATM practice questions</button>
+ <p class="footnote">We will only add historical questions when their source and permission to republish are confirmed. Each imported paper should identify its examination, year, subject, source and answer verification.</p>`,'home');
 }
+
 function more(){
  view(`<h1>More</h1><button class="row" data-go="archive"><strong>Past-question archive</strong><span>JAMB • WAEC • NECO ›</span></button><button class="row" data-go="library"><strong>Library</strong><span>›</span></button>
  <button class="row" data-go="setup"><strong>My subjects and target</strong><span>${S.subs.length} subjects ›</span></button>
@@ -466,6 +489,7 @@ function calculate(x){const t=x.match(/\d*\.?\d+|[-+×÷]/g)||[];let i=0;
 function drawCalc(){$('#calc').innerHTML=`<output>${calc||'0'}</output><div>${['7','8','9','÷','4','5','6','×','1','2','3','-','0','.','=','+','C','Close'].map(k=>`<button data-key="${k}">${k}</button>`).join('')}</div>`}
 function ask(msg,yes,act,only){$('#ask').innerHTML=`<div><p>${msg}</p><button class="main" data-act="${act}">${yes}</button>${only?'':'<button class="soft wide" data-act="no">Keep going</button>'}</div>`;$('#ask').hidden=false}
 document.addEventListener('input',e=>{if(e.target.id==='srch'){q=e.target.value.toLowerCase();listSubs()}});
+document.addEventListener('change',e=>{if(e.target.id==='archiveExam')archive()});
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
  if(d.onb!==undefined){const n=+d.onb;if(n>2){S.onb=1;save();return setup()}return onb(n)}

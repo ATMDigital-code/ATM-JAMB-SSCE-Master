@@ -1,0 +1,19 @@
+ATM JAMB & SSCE MASTER — ARCHIVE UPDATE
+
+This release updates the Past-question Centre with external study-resource links for:
+- JAMB UTME
+- WAEC WASSCE
+- NECO SSCE
+- NABTEB official examination information
+
+The archive keeps the existing examination, year and subject selectors and the WhatsApp paper-request action.
+
+IMPORTANT CONTENT NOTICE
+The current built-in ATM bank contains original practice questions. It does not claim that those questions are official historical past papers. External resources are independent third-party websites. ATM has not copied or republished their question content. Historical papers should only be imported into the app after source verification and permission/licensing to republish.
+
+PWA
+The service-worker cache version was incremented so users can receive the updated app shell.
+
+Developer: Abdussalam Tahir Malumfashi
+ATM Digital Solutions & Services
+Learn • Collaborate • Achieve.
