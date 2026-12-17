@@ -1,0 +1,41 @@
+ATM JAMB & SSCE MASTER V2 — PAYSTACK GO-LIVE CHECKLIST
+====================================================
+
+Selected plan
+-------------
+Product: ATM Master Premium
+Price: NGN 1,500 per month
+Paystack amount: 150000 kobo
+Provider: Paystack
+
+Current status
+--------------
+The V2 website is a static Progressive Web App. It does NOT yet collect payments or activate Premium automatically. This is intentional: a Paystack secret key must never be embedded in index.html, app.js, GitHub Pages source, or any other public frontend file.
+
+Required production work
+------------------------
+1. Create/verify the ATM business Paystack account and complete any required business verification.
+2. Create a monthly Paystack plan named ATM Master Premium for NGN 1,500 (150000 kobo). Save its plan_code on the backend only.
+3. Deploy a secure HTTPS backend (for example, a Node service with a persistent database).
+4. Backend endpoint: accept a signed-in student's email/account ID, initialise the transaction using the server-held Paystack secret key and the server-held plan code, and return only the checkout URL/access code/reference to the browser.
+5. After checkout, verify the transaction from the backend using the returned reference. Confirm status=success, amount=150000, currency=NGN, and that the reference has not already been fulfilled.
+6. Configure a Paystack webhook endpoint. Verify the Paystack signature against the raw request body before trusting events. Handle subscription.create, charge.success, invoice.payment_failed, subscription.not_renew and subscription.disable.
+7. Store subscription status, customer code, subscription code, start/renewal dates and payment references in a persistent database. Make webhook handling idempotent.
+8. Add student authentication. A browser-side flag or localStorage value must never grant Premium. Every protected API request must check the server-side entitlement.
+9. Add a student-facing cancellation/support route and publish clear renewal, refund and privacy terms before accepting recurring payments.
+10. Test the full subscription lifecycle with Paystack test keys before switching to live keys.
+
+Official documentation
+-----------------------
+Subscriptions: https://paystack.com/docs/payments/subscriptions/
+Verify payments: https://paystack.com/docs/payments/verify-payments/
+Webhooks: https://paystack.com/docs/payments/webhooks/
+Accept payments: https://paystack.com/docs/payments/accept-payments/
+
+Security rules
+--------------
+- Never commit secret keys or webhook signing secrets to GitHub.
+- Store secrets as deployment environment variables.
+- Never grant Premium based only on a browser redirect or a screenshot/receipt.
+- Verify exact amount, currency, transaction status and unique reference server-side.
+- Verify webhook signatures and make event processing idempotent.

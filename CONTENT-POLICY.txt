@@ -1,7 +1,9 @@
-CONTENT AND RIGHTS POLICY
+ATM JAMB & SSCE MASTER V2 — CONTENT POLICY
 
-- Clearly label original practice questions as original practice questions.
-- Do not describe generated or newly authored practice questions as official historical past questions.
-- Add historical exam papers only when the source and permission/licence status have been checked.
-- Keep exam-body names and logos from implying official affiliation or endorsement.
-- Review answer keys and explanations before publishing educational content.
+1. Original practice questions must be clearly labelled as ATM practice questions.
+2. Never label generated or rewritten questions as official historical JAMB, WAEC, NECO or NABTEB past questions.
+3. Historical papers may be added only after checking the issuing body, year, subject, paper identity, accuracy and applicable permission/licensing.
+4. Every question should have four plausible options, one defensible answer and a clear explanation.
+5. A qualified subject reviewer should check factual accuracy, syllabus alignment, spelling and answer keys before public release.
+6. Report corrections to atmdigitalservice@gmail.com or WhatsApp 08133515448.
+7. Payment credentials and premium entitlement checks must remain server-side.

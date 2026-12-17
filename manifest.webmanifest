@@ -1,11 +1,18 @@
 {
-  "name": "ATM JAMB & SSCE Master",
-  "short_name": "ATM Master",
-  "description": "Independent JAMB UTME and SSCE examination practice platform.",
+  "name": "ATM JAMB & SSCE MASTER V2",
+  "short_name": "ATM JAMB V2",
+  "description": "Nigerian JAMB and SSCE practice, CBT and revision platform by ATM Digital Solutions.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f4f6fb",
   "theme_color": "#0b2259",
-  "icons": [{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }

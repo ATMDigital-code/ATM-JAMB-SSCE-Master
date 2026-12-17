@@ -1,23 +1,33 @@
-ATM JAMB & SSCE MASTER — CONTACT UPDATE
+ATM JAMB & SSCE MASTER V2
+==========================
 
-This package contains the app source and PWA support files.
+Developer: Abdussalam Tahir Malumfashi
+Organisation: ATM Digital Solutions & Services
+Location: Malumfashi, Katsina State, Nigeria
+Email: atmdigitalservice@gmail.com
+Phone/WhatsApp: 08133515448
+Slogan: Learn • Collaborate • Achieve.
 
-WHAT CHANGED
-- Added the requested GitHub topic tags to the app's About screen.
-- Added matching search keywords to the HTML metadata.
-- Added the developer phone number 08133515448 to the About screen.
-- Added clickable WhatsApp and phone-call buttons using the Nigerian international format.
-- Kept the developer credit: Abdussalam Tahir Malumfashi.
+V2 changes
+----------
+- Retains the original phone-first CBT, progress, bookmarks, notes, PWA and offline app shell.
+- Retains the original question bank and adds 128 original practice questions: 8 new questions for each of the 16 subjects. The packaged bank contains 256 questions in total (16 per subject).
+- Migrates existing browser progress from the previous atm-master-v1 local-storage key to V2, so saved progress is retained on the same device/browser.
+- Updates Premium offer to ₦1,500/month and adds a launch-list contact flow.
+- Adds school, tutor and sponsorship partnership enquiries.
+- Expands the archive subject selector to all available subjects.
+- Uses a new local-storage key and service-worker cache name for V2.
 
-UPLOAD TO GITHUB IN ONE BATCH
-1. Extract this ZIP.
-2. Open the ATM-JAMB-SSCE-Master-Contact-Update folder.
-3. Select all files inside it: index.html, manifest.webmanifest, icon.svg, sw.js, README.txt.
-4. Upload all files to the ROOT of your GitHub repository (not inside another nested folder).
-5. Commit the changes.
-6. In Settings > Pages, use Deploy from a branch, select main and /(root), if not already configured.
+IMPORTANT CONTENT NOTICE
+------------------------
+All newly added questions are original ATM practice questions. They are not represented as official JAMB, WAEC, NECO or NABTEB past questions. Historical papers must be sourced, checked and used with appropriate permission before publication.
 
-NOTE
-GitHub repository Topics are repository metadata and cannot be set by files in the app. The topic labels are displayed in the app's About page, and the same keywords are in the page metadata. Add the repository Topics separately in GitHub's repository About > Topics field.
+PAYMENTS
+--------
+Paystack is the planned provider, but live checkout is NOT enabled in this static GitHub Pages build. Do not add a Paystack secret key to index.html or any frontend file. A secure backend must initialize transactions, verify the amount and status server-side, process signed webhooks, store entitlement state and provide authenticated premium access. The current Premium page is a launch-list/enquiry page only.
 
-The app is an independent educational practice project and is not affiliated with JAMB, WAEC, NECO or NABTEB. Historical exam papers should only be published with appropriate permission and source verification.
+DEPLOY
+------
+Upload the contents of this folder to the root of your GitHub Pages repository. Keep index.html, manifest.webmanifest, sw.js and icon.svg together. After deployment, refresh the site; if an old version remains, close the installed PWA and clear its site cache before reopening.
+
+See PAYSTACK-INTEGRATION-NOTES.txt for the secure Paystack go-live checklist.
