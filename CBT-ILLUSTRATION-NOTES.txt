@@ -1,0 +1,10 @@
+CBT COMPUTER GUIDE — ORIGINAL ILLUSTRATIONS
+
+V9 adds four original inline SVG illustrations directly to the computer guide:
+1. Complete desktop computer with monitor, system unit, keyboard and mouse.
+2. Mouse with left button, right button and scroll wheel.
+3. Keyboard with A/B/C/D, P/N/R/S/Y and arrow-key examples.
+4. Sample CBT screen showing a timer, question, answer options, question map and Previous/Next controls.
+
+The sample CBT screen is illustrative only and is not an official JAMB examination screenshot.
+JAMB's official 2026 training manual is linked from the app. Candidates must follow the instructions displayed during their actual examination.

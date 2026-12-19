@@ -1,28 +1,42 @@
-ATM JAMB & SSCE MASTER V6
+ATM JAMB & SSCE MASTER V9
 
-Upload every file in this folder to the root of the GitHub Pages repository, replacing previous versions.
+A Nigerian JAMB and SSCE Examination Preparation Platform
+ATM Digital Solutions & Services
+Learn • Collaborate • Achieve.
 
-Includes the ATM app icon set, updated branding, existing CBT and question bank, progress tools, and a JAMB Books & Reading Library for 16 supported subjects. The catalogue is a starter guide; always confirm the latest exact titles/editions through https://ibass.jamb.gov.ng/.
+V9 UPDATE
+- Adds a dedicated JAMB UTME Practice page, linked from Home, Practice and More.
+- Allows learners to choose a subject and start a 20-question untimed or timed session from the existing original ATM question bank.
+- Shows the available question count for the selected subject.
+- Adds official JAMB and IBASS links plus selected third-party past-question resource links.
+- Keeps a clear distinction between original ATM Practice Questions and genuine historical past papers. No third-party past-paper collection is republished in this package.
+- Adds original, labelled SVG learning diagrams inside the computer guide: desktop computer parts, mouse buttons and wheel, important keyboard keys, and a sample CBT screen.
+- Updates the JAMB reading-text author display to Samuel Adekoya, consistent with JAMB's official Bulletin of 14 December 2026.
+- Clarifies that the subject books list is a starter catalogue, not a complete verified transcription of current JAMB IBASS recommendations.
+- Updates the service-worker cache to atm-master-v9.
 
-The 2027 UTME advert names Wounds to Wings by Adekoya Samuel Ebunoluwa as the general reading text. The full book is not bundled; obtain an authorised copy.
+EXISTING FEATURES RETAINED
+- Existing ATM question bank, topic notes, timed CBT, bookmarks, missed-question practice, results, progress tracking, backup/restore, app icons, computer skills simulator and practice-centre information.
+- The existing V8 study planner is retained unchanged; V9 does not add another planner or dashboard.
 
-ONLINE SERVICES STATUS
-This static GitHub Pages package does not implement secure online accounts, cloud sync, or live Paystack subscription verification. Those require a separately deployed backend, database, provider credentials and webhook configuration. Never place Paystack secret keys in browser code or GitHub Pages files.
+IMPORTANT CONTENT STATUS
+- ATM Practice Questions are original practice content, not official JAMB/WAEC/NECO past questions.
+- Historical papers should only be added when the source and republication permission are verified.
+- Confirm current subject combinations, syllabus and exact recommended books through official JAMB sources:
+  https://www.jamb.gov.ng/
+  https://ibass.jamb.gov.ng/
+- The 2027 UTME general reading text is Wounds to Wings by Samuel Adekoya. The copyrighted book is not included.
+- The computer/CBT diagrams are original illustrations, not official JAMB software screenshots.
+- A S DANYARO INTERNET CAFE AND GRAPHICS DESIGN is presented as a computer/CBT practice venue only, not as an accredited JAMB examination centre.
 
-Copyright: Original ATM practice questions and notes remain distinct from official JAMB past papers. Do not redistribute copyrighted textbooks without permission.
-
-V5 UPDATE: Adds a complete beginner guide to using a computer for CBT, including mouse and keyboard skills, question navigation, timer, calculator, review and submission advice. It also includes the A S A S Danyaro Internet Cafe and Graphics Design practice invitation and contact details supplied by the app owner.
-
-V6 UPDATE: Adds an interactive five-step computer/CBT simulator with instant feedback and a score. It is a learning simulation, not the actual JAMB examination software.
-
-V7 UPDATE: Corrects the practice-centre name everywhere to A S DANYARO INTERNET CAFE AND GRAPHICS DESIGN. The address and contact number remain as supplied by the app owner.
-
-V8 UPDATE
-- Adds a 7-day study planner to the Home screen and More menu.
-- Learners can choose a daily study target (30, 45, 60, 90 or 120 minutes).
-- The planner rotates through the learner's selected subjects and provides a daily completion checklist.
-- Study-plan settings and completed days are saved locally on the learner's device.
-- Existing V7 branding and A S DANYARO INTERNET CAFE AND GRAPHICS DESIGN practice-centre details are retained.
+ONLINE ACCOUNTS AND PAYSTACK
+This remains a static GitHub Pages/PWA package. Secure online accounts, cloud progress synchronisation and live Paystack subscription verification are not implemented. Premium is planned at ₦1,500/month, but must not be advertised as active checkout until a secure backend, database, server-side verification, signed webhook handling, cancellation and expiry processes have been deployed and tested. Never place Paystack secret keys in browser code or GitHub.
 
 UPLOAD
-Upload all files in this folder to the root of the existing GitHub Pages repository and replace the previous versions.
+1. Download and extract this ZIP.
+2. Open the existing GitHub repository.
+3. Upload all files inside the ATM-JAMB-SSCE-Master-main folder to the repository root.
+4. Replace the previous files when GitHub asks.
+5. Commit the changes and wait for GitHub Pages to rebuild.
+
+Do not upload the outer folder as a nested folder if the repository currently serves index.html from its root.

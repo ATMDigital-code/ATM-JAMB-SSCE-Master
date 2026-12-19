@@ -1,0 +1,17 @@
+ATM JAMB & SSCE MASTER — V9 CHANGELOG
+
+1. Added a dedicated JAMB UTME Practice page.
+2. Added subject selection and live available-question count.
+3. Added 20-question untimed and timed practice sessions using original ATM Practice Questions.
+4. Added direct links to JAMB, JAMB IBASS and selected external past-question resources.
+5. Preserved clear labelling: original ATM questions are not official past papers.
+6. Added original inline SVG diagrams for:
+   - Desktop computer parts: monitor, system unit, keyboard and mouse.
+   - Mouse: left button, right button and scroll wheel.
+   - Keyboard: A/B/C/D, P/N/R/S/Y and arrow keys.
+   - Sample CBT screen: timer, question, answer options, question map and navigation.
+7. Updated the JAMB 2027 reading-text author name to Samuel Adekoya, following JAMB's official Bulletin dated 14 December 2026.
+8. Strengthened the books-library disclaimer: starter suggestions are not a verified complete transcription of the current IBASS recommended-text lists.
+9. Updated service-worker cache name to atm-master-v9.
+10. Retained existing V8 study planner and all existing CBT, simulator, notes, progress, backup and branding features.
+11. Paystack remains planned only; secure backend and live payment verification are not yet implemented.

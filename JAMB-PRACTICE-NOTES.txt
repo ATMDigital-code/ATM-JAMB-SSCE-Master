@@ -1,0 +1,9 @@
+JAMB UTME PRACTICE PAGE
+
+- The new JAMB Practice page uses the existing original ATM question bank.
+- Each session samples 20 questions from the selected subject.
+- Timed practice allows 40 seconds per question.
+- Questions are ATM Practice Questions and are not historical official JAMB past questions.
+- No third-party question PDFs or copyrighted question banks are bundled.
+- Subject combinations and current syllabus details must be checked on the official JAMB website and IBASS.
+- External links are third-party resources and are not owned or endorsed by ATM Digital Solutions.
