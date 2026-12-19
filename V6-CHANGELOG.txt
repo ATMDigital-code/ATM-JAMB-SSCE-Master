@@ -1,0 +1,9 @@
+ATM JAMB & SSCE MASTER — V6
+
+New: Interactive Computer Skills Simulator inside the How to Use a Computer for CBT section.
+Activities: mouse/answer selection, Next navigation, keyboard option mapping, question-map understanding, and safe final submission.
+Feedback: instant right/wrong feedback, explanations, progress indicator and score out of five.
+
+The simulator is an educational demonstration. Actual CBT layouts and permitted keyboard shortcuts vary by examination software; candidates must follow the on-screen instructions and invigilator guidance.
+
+All V5 content, branding, subject bank, books library, practice-centre contact details and PWA assets are retained.

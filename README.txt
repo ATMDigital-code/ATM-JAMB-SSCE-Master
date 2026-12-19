@@ -1,4 +1,4 @@
-ATM JAMB & SSCE MASTER V5
+ATM JAMB & SSCE MASTER V6
 
 Upload every file in this folder to the root of the GitHub Pages repository, replacing previous versions.
 
@@ -12,3 +12,5 @@ This static GitHub Pages package does not implement secure online accounts, clou
 Copyright: Original ATM practice questions and notes remain distinct from official JAMB past papers. Do not redistribute copyrighted textbooks without permission.
 
 V5 UPDATE: Adds a complete beginner guide to using a computer for CBT, including mouse and keyboard skills, question navigation, timer, calculator, review and submission advice. It also includes the Danyaro Internet Cafe and Graphics Design practice invitation and contact details supplied by the app owner.
+
+V6 UPDATE: Adds an interactive five-step computer/CBT simulator with instant feedback and a score. It is a learning simulation, not the actual JAMB examination software.
