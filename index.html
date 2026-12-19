@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b2259"><meta name="description" content="ATM JAMB & SSCE Master — Nigerian JAMB UTME and SSCE CBT exam preparation, original practice questions, study notes and offline learning."><meta name="keywords" content="jamb, ssce, utme, waec, neco, nigeria, cbt, exam-preparation, education, e-learning, javascript, html5, pwa, offline-learning, atm-digital-solutions"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><title>ATM JAMB &amp; SSCE MASTER V3</title></head><body>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b2259"><meta name="description" content="ATM JAMB & SSCE Master — Nigerian JAMB UTME and SSCE CBT exam preparation, original practice questions, study notes and offline learning."><meta name="keywords" content="jamb, ssce, utme, waec, neco, nigeria, cbt, exam-preparation, education, e-learning, javascript, html5, pwa, offline-learning, atm-digital-solutions"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./favicon-32.png" type="image/png"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><title>ATM JAMB &amp; SSCE MASTER V4</title></head><body>
 <style>/* phone-first study desk: one column, navy ATM identity, red action, yellow streak */
 :root{--bg:#f4f6fb;--card:#fff;--ink:#0d1b3d;--muted:#556080;--line:#d9deec;--navy:#0b2259;--red:#c8102e;--sun:#ffc928;--good:#0f7a43;--bad:#c8102e}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#081026;--card:#111c3b;--ink:#eef1fb;--muted:#a3adca;--line:#26345c;--navy:#1b3a86;--good:#4fd08a;--bad:#ff7b8c;color-scheme:dark}}
@@ -296,7 +296,7 @@ function onb(i=0){
  ['Track progress and level up','See your accuracy, speed, streak and the topics to revise.','<path d="M26 92V62M54 92V42M82 92V24M18 100h88"/>']][i];
  view(`<button class="skip" data-act="skip">Skip</button><svg class="ill" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${sl[2]}</svg><h1>${sl[0]}</h1><p class="lead">${sl[1]}</p><div class="dots">${[0,1,2].map(n=>`<i class="${n===i?'on':''}"></i>`).join('')}</div><button class="main" data-onb="${i+1}">${i<2?'Next':'Get started'}</button>`)}
 function setup(){
- view(`${S.name?head('My name, exam and subjects','more'):''}<div class="brand"><span>ATM</span> JAMB/SSCE Master</div><h1>Set up your study desk</h1>
+ view(`${S.name?head('My name, exam and subjects','more'):''}<div class="brand"><img src="./atm-app-icon-192.png" alt="ATM logo" style="width:56px;height:56px;vertical-align:middle;border-radius:12px;margin-right:8px"> ATM JAMB/SSCE Master</div><h1>Set up your study desk</h1>
  <label for="name">Your first name</label><input id="name" maxlength="20" value="${esc(S.name)}">
  <label>Which exam?</label><div class="chips">${['JAMB','SSCE'].map(x=>`<button class="chip ${S.exam===x?'on':''}" data-exam="${x}">${x}</button>`).join('')}</div>
  <label>${S.exam==='JAMB'?'Use of English is compulsory. Pick 3 more':'Pick your subjects'}</label>
@@ -315,9 +315,9 @@ function listSubs(){const L=curSrc.filter(s=>(cat==='All'||CATS[cat].includes(s)
 const filters=()=>`<input id="srch" type="search" placeholder="Search a subject" value="${esc(q)}" aria-label="Search a subject"><div class="chips scroll">${['All',...Object.keys(CATS)].map(c=>`<button class="chip ${c===cat?'on':''}" data-cat="${c}">${c}</button>`).join('')}</div><div id="subs"></div>`;
 function home(){
  const last=S.last;
- view(`<header class="top"><div><div class="brand"><span>ATM</span> ${S.exam} Master</div><h1>Hi, ${esc(S.name)}</h1>${S.target?`<p class="muted">Target ${esc(S.target)} out of 400</p>`:''}</div><div class="top-r"><div class="streak"><b>${streak()}</b>day streak</div><button class="soft sm" data-go="friends">Friends</button></div></header>
+ view(`<header class="top"><div><div class="brand"><img src="./atm-app-icon-192.png" alt="ATM logo" style="width:34px;height:34px;vertical-align:middle;border-radius:9px;margin-right:7px"> ${S.exam} Master</div><h1>Hi, ${esc(S.name)}</h1>${S.target?`<p class="muted">Target ${esc(S.target)} out of 400</p>`:''}</div><div class="top-r"><div class="streak"><b>${streak()}</b>day streak</div><button class="soft sm" data-go="friends">Friends</button></div></header>
  ${last?`<button class="hero" data-act="resume"><small>Continue practice</small><strong>${esc(last.title)}</strong><span>Pick up where you stopped</span></button>`:`<button class="hero" data-go="mock"><small>Get started</small><strong>Start timed CBT</strong><span>Timer, calculator and question map</span></button>`}
- <div class="vault"><span class="pill">YOUR EXAM PREP HUB</span><strong>Prepare with confidence.</strong><span>Practise daily, understand mistakes and build exam speed.</span></div><div class="grid"><button class="tile" data-go="archive"><strong>Past Questions</strong><span>Year-by-year archive</span></button><button class="tile" data-go="mock"><strong>Timed CBT</strong><span>Full mock exam</span></button><button class="tile" data-go="library"><strong>Library</strong><span>Reading and stories</span></button><button class="tile" data-act="marks"><strong>Bookmarks</strong><span>${S.marks.length} saved</span></button><button class="tile" data-act="daily"><strong>Daily challenge</strong><span>10 mixed questions</span></button></div>
+ <div class="vault"><span class="pill">YOUR EXAM PREP HUB</span><strong>Prepare with confidence.</strong><span>Practise daily, understand mistakes and build exam speed.</span></div><div class="grid"><button class="tile" data-go="archive"><strong>Past Questions</strong><span>Year-by-year archive</span></button><button class="tile" data-go="mock"><strong>Timed CBT</strong><span>Full mock exam</span></button><button class="tile" data-go="library"><strong>Books &amp; Reading</strong><span>JAMB recommended titles</span></button><button class="tile" data-act="marks"><strong>Bookmarks</strong><span>${S.marks.length} saved</span></button><button class="tile" data-act="daily"><strong>Daily challenge</strong><span>10 mixed questions</span></button></div>
  ${S.pro?'':`<button class="main" data-go="pro">Unlock ATM Premium</button>`}
  <button class="act violet" data-go="notes"><strong>Study syllabus notes</strong><span>Every topic, read a free sample now</span></button>
  <div class="notice"><b>Question status:</b> ATM V2 includes expanded original practice questions. Historical JAMB/WAEC/NECO papers will only be labelled as past questions when their source and publication permission are verified.</div><h3>Your subjects</h3>${filters()}<div class="brandline">ATM Digital Solutions & Services · Abdussalam Tahir Malumfashi</div>`,'home');curSrc=S.subs;listSubs();
@@ -394,8 +394,30 @@ function notes(){
 function note(s,i){
  if(locked(i))return pro();const n=NOTES[s][i];
  view(`${head(n.t,'notes')}<p class="tag">${s}</p>${n.body.map(p=>`<p>${p}</p>`).join('')}<button class="main" data-act="readdone" data-k="${s}|${i}">${S.read[s+'|'+n.t]?'Practise this topic':'Mark as read and practise'}</button>`,'practice')}
+const JAMB_BOOKS={
+'Use of English':['English Lexis and Structure for Senior Secondary Schools and Colleges — A. Bamgbose','New Oxford Secondary English Course, Book Six — A. Banjo et al.','Essential Oral English for Schools and Colleges — O. J. Caesar','Cambridge English Pronouncing Dictionary — Daniel Jones'],
+'Mathematics':['Distinction in Mathematics: Comprehensive Revision Text — A. Adelodun','Further Mathematics Project, Books 1–3 — Tuttuh-Adegun et al.'],
+'Biology':['Senior Secondary School Biology, Books 1–3 — F. O. C. Ndu, A. Abun & J. O. Aina','Essentials of Biology — S. A. Odunfa','Modern Biology — S. T. Ramalingam','College Biology — G. Idodo-Umeh'],
+'Chemistry':['New School Chemistry for Senior Secondary Schools — O. Y. Ababio','Understanding Chemistry for Schools and Colleges — G. O. Ojokuku','Essential Chemistry for Senior Secondary Schools — I. A. Odesina'],
+'Physics':['Fundamentals of Physics — M. Nelkon & P. Parker','Comprehensive Certificate Physics — E. E. Ike','Senior Secondary School Physics — P. N. Okeke & M. W. Anyakoha'],
+'Government':['Essentials of Government for West Africa — F. Adigwe','Elements of Politics — R. Anifowose & F. C. Enemuo','The Substance of Politics — A. Appadorai'],
+'Economics':['Economics: Exam Focus — A. A. Aderinto et al.'],
+'Commerce':['Commerce for West Africa — D. J. Anderson','New Syllabus Commerce for Secondary Schools, Books 1–3 — A. Asaolu & P. M. Igwe'],
+'Christian Religious Studies':['The Holy Bible — Revised Standard Version','Gospel Parallels — B. H. Throckmorton (ed.)'],
+'Literature in English':['The Penguin Book of English Verse — J. Hayward (ed.)','New Poetry from Africa — R. Johnson et al.','A Selection of African Poetry — K. E. Senanu & T. Vincent','A Glossary of Literary Terms — M. H. Abrams'],
+'Geography':['Certificate Physical and Human Geography — G. T. T. Strahler','Essential Geography for Senior Secondary Schools — relevant syllabus-aligned editions'],
+'Agricultural Science':['General Agriculture for West Africa — Q. B. O. Anthonio','Comprehensive Certificate Agricultural Science — L. A. Are et al.','Senior Secondary Agricultural Science — O. Akinsanmi'],
+'History':['Groundwork of Nigerian History — O. Ikime (ed.)','A History of West Africa — J. D. Fage'],
+'Financial Accounting':['Principles of Accounts for Senior Secondary Schools — syllabus-aligned editions','Financial Accounting for Schools and Colleges — syllabus-aligned editions'],
+'Computer Studies':['Working with Computer — P. O. Eriki','Computer Science — C. S. French'],
+'Islamic Religious Studies':['Studies in Islam Series — A. Lemu','The Religion of Islam — M. M. Ali','Shariah: The Islamic Law — A. R. I. Doi']
+};
 function library(){
- view(`${head('Library','more')}<p class="muted">Stories and reading you can use offline. Recommended novels need the publishers' permission, so they are not included yet.</p>${BOOKS.map(b=>{const c=S.lib[b.id]||0;return`<button class="row" data-book="${b.id}"><div class="grow"><strong>${b.title}</strong><small>${b.author}</small><i class="bar"><b style="width:${Math.round((c+1)/b.ch.length*100)}%"></b></i></div><span>Chapter ${c+1}/${b.ch.length}</span></button>`}).join('')}`,'more')}
+ const rows=Object.entries(JAMB_BOOKS).map(([sub,books])=>`<section class="card" style="padding:12px;margin:10px 0"><h3 style="margin:0 0 8px">${sub}</h3>${books.map(x=>`<p style="margin:7px 0;font-size:.92rem">• ${x}</p>`).join('')}</section>`).join('');
+ view(`${head('JAMB Books & Reading Library','more')}<p class="muted">A subject-by-subject starter catalogue of recommended and syllabus-aligned reading titles. Confirm exact editions and the current list in JAMB IBASS before buying. Full copyrighted textbooks are not bundled unless authorised.</p>
+ <div class="card" style="padding:14px"><b>2027 UTME general reading text</b><p>Wounds to Wings — Adekoya Samuel Ebunoluwa.</p><small class="muted">Listed in JAMB's 2027 UTME advert. Obtain the authorised copy; this app does not reproduce the book.</small></div>
+ <a class="main linkbtn" target="_blank" rel="noopener" href="https://ibass.jamb.gov.ng/">Open official JAMB IBASS</a><a class="soft linkbtn" target="_blank" rel="noopener" href="https://www.jamb.gov.ng/">JAMB official website</a>
+ <h3>Recommended reading by subject</h3>${rows}<p class="footnote">This is a curated starter list, not a guarantee that every edition remains current or that this is the complete official list. The authoritative recommended-text section is the latest syllabus for each subject in IBASS.</p>`,'more')}
 function reader(id,i){
  book=id;const b=BOOKS.find(x=>x.id===id);i=Math.max(0,Math.min(i??(S.lib[id]||0),b.ch.length-1));S.lib[id]=i;save();
  view(`${head(b.title,'library')}<div class="rtools"><button data-fs="-1">A−</button><button data-fs="1">A+</button>${['light','sepia','dark'].map(m=>`<button class="${S.rm===m?'on':''}" data-rm="${m}">${m}</button>`).join('')}</div>
@@ -443,7 +465,7 @@ function archive(){
  <p class="footnote">Historical availability differs by examination, subject and year. Each paper will show its source, permission status and verification before publication.</p>`,'home')
 }
 function more(){
- view(`<h1>More</h1><button class="row" data-go="archive"><strong>Past-question archive</strong><span>JAMB • WAEC • NECO ›</span></button><button class="row" data-go="library"><strong>Library</strong><span>›</span></button>
+ view(`<h1>More</h1><button class="row" data-go="archive"><strong>Past-question archive</strong><span>JAMB • WAEC • NECO ›</span></button><button class="row" data-go="library"><strong>JAMB Books &amp; Reading Library</strong><span>16 subjects ›</span></button>
  <button class="row" data-go="setup"><strong>My subjects and target</strong><span>${S.subs.length} subjects ›</span></button>
  <button class="row" data-act="calc"><strong>Calculator</strong><span>›</span></button>
  <button class="row" data-go="pro"><strong>ATM Master Pro</strong><span>${S.pro?'Active':'₦1,500/month ›'}</span></button>
@@ -453,7 +475,7 @@ function more(){
  <button class="row" data-go="about"><strong>About ATM Master</strong><span>›</span></button>
  <button class="row" data-go="privacy"><strong>Privacy policy</strong><span>›</span></button>
  <button class="row" data-act="exportData"><strong>Back up my progress</strong><span>Download ›</span></button><label class="row" for="restoreFile"><strong>Restore progress backup</strong><span>Select file ›</span></label><input id="restoreFile" type="file" accept="application/json,.json" hidden>`,'more')}
-function about(){view(`${head('About','more')}<div class="brand"><span>ATM</span> JAMB/SSCE Master</div><p>Made by ATM Digital Solutions & Services.<br><b>Developer: Abdussalam Tahir Malumfashi</b><br><em>Learn • Collaborate • Achieve</em></p>
+function about(){view(`${head('About','more')}<div class="brand"><img src="./atm-app-icon-192.png" alt="ATM logo" style="width:56px;height:56px;vertical-align:middle;border-radius:12px;margin-right:8px"> ATM JAMB/SSCE Master</div><p>Made by ATM Digital Solutions & Services.<br><b>Developer: Abdussalam Tahir Malumfashi</b><br><em>Learn • Collaborate • Achieve</em></p>
  <h3>Contact the developer</h3><p>Phone and WhatsApp: <b class="sel-text">08133515448</b></p>
  <a class="main linkbtn" target="_blank" rel="noopener" href="https://wa.me/2348133515448?text=Hello%20ATM%20Digital%20Solutions%2C%20I%20need%20help%20with%20ATM%20JAMB%20%26%20SSCE%20Master.">Chat on WhatsApp</a>
  <a class="linkbtn" href="tel:+2348133515448">Call 08133515448</a>

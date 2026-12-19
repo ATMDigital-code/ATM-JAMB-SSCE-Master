@@ -1,0 +1,9 @@
+PRODUCTION PAYSTACK BACKEND REQUIREMENTS
+1. Deploy a server-side API and database.
+2. Store PAYSTACK_SECRET_KEY only in server environment secrets.
+3. Server creates transaction initialisation requests for NGN 150000 (₦1,500) monthly, tied to authenticated user and a unique reference.
+4. Verify transaction reference server-side with Paystack before granting entitlements.
+5. Verify webhook signature using raw request body and secret key; make webhook processing idempotent.
+6. Persist subscription start/end/status and revoke expired entitlements.
+7. Never trust client redirect, localStorage, or client-supplied payment status.
+8. Add privacy policy, account deletion and data export flows before launch.

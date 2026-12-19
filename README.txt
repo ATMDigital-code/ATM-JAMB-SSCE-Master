@@ -1,35 +1,12 @@
-ATM JAMB & SSCE MASTER — V3 COMPLETE UPGRADE
-================================================
-Developer: Abdussalam Tahir Malumfashi
-Organisation: ATM Digital Solutions & Services
-Location: Malumfashi, Katsina State, Nigeria
-Email: atmdigitalservice@gmail.com
-Phone/WhatsApp: 08133515448
-Slogan: Learn • Collaborate • Achieve.
+ATM JAMB & SSCE MASTER V4
 
-WHAT IS INCLUDED
-----------------
-- Phone-first JAMB/SSCE practice and timed CBT experience retained.
-- 16 subjects retained, with 64 additional original practice questions (4 per subject).
-- Total question count is computed from the app bank; all new questions are ATM original practice, not official past papers.
-- Existing student progress migrates from V2 and V1 local browser storage where available.
-- New progress backup download and restore controls in More. Backups contain learner profile and local progress; keep them private.
-- Updated ATM app icon, V3 manifest and V3 offline service-worker cache.
-- Premium information at ₦1,500/month and Paystack security/go-live documentation.
-- Past-paper archive remains a source/request directory until papers are licensed and verified.
+Upload every file in this folder to the root of the GitHub Pages repository, replacing previous versions.
 
-UPLOAD TO GITHUB PAGES
-----------------------
-1. Download this ZIP and extract it.
-2. Open the extracted ATM-JAMB-SSCE-MASTER-V3 folder.
-3. Upload ALL files inside that folder to the ROOT of the existing GitHub repository, replacing the old files when GitHub asks. Do not upload the enclosing folder itself.
-4. Commit the changes.
-5. Open https://atmdigital-code.github.io/ATM-JAMB-SSCE-Master/ and refresh. If an installed copy shows the old version, close it fully and reopen after the new service worker activates.
+Includes the ATM app icon set, updated branding, existing CBT and question bank, progress tools, and a JAMB Books & Reading Library for 16 supported subjects. The catalogue is a starter guide; always confirm the latest exact titles/editions through https://ibass.jamb.gov.ng/.
 
-IMPORTANT LIMITS — READ BEFORE LAUNCH
--------------------------------------
-GitHub Pages is static hosting. It cannot safely hold Paystack secret keys, create secure accounts, store authoritative subscription entitlements, or process webhooks. The Premium screen therefore remains an honest pre-launch information/waitlist page. Do not collect card details or claim payment activation is live until a backend is deployed and tested. See PAYSTACK-INTEGRATION-NOTES.txt.
+The 2027 UTME advert names Wounds to Wings by Adekoya Samuel Ebunoluwa as the general reading text. The full book is not bundled; obtain an authorised copy.
 
-Official JAMB/WAEC/NECO/NABTEB past papers are not included. Public access to a paper does not grant republication rights. Add only content with written permission/licence and preserve source metadata.
+ONLINE SERVICES STATUS
+This static GitHub Pages package does not implement secure online accounts, cloud sync, or live Paystack subscription verification. Those require a separately deployed backend, database, provider credentials and webhook configuration. Never place Paystack secret keys in browser code or GitHub Pages files.
 
-Independent learning platform; not affiliated with or endorsed by JAMB, WAEC, NECO or NABTEB.
+Copyright: Original ATM practice questions and notes remain distinct from official JAMB past papers. Do not redistribute copyrighted textbooks without permission.

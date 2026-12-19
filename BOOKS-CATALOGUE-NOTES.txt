@@ -1,0 +1,4 @@
+BOOKS & READING LIBRARY
+The app includes a starter subject catalogue. Exact recommended books and editions can change; candidates must confirm each subject's latest recommended-text section in JAMB IBASS: https://ibass.jamb.gov.ng/
+2027 general reading text in JAMB's 2027 UTME advert: Wounds to Wings by Adekoya Samuel Ebunoluwa. This is a bibliographic listing only; the copyrighted book is not included.
+No copyrighted complete textbook files are redistributed in this package.
