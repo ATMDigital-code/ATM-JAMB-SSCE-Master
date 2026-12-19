@@ -1,7 +1,7 @@
 {
-  "name": "ATM JAMB & SSCE MASTER V2",
-  "short_name": "ATM JAMB V2",
-  "description": "Nigerian JAMB and SSCE practice, CBT and revision platform by ATM Digital Solutions.",
+  "name": "ATM JAMB & SSCE MASTER",
+  "short_name": "ATM Master",
+  "description": "Nigerian JAMB and SSCE exam preparation platform",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

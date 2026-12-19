@@ -1,9 +1,6 @@
-ATM JAMB & SSCE MASTER V2 — CONTENT POLICY
+ATM MASTER CONTENT POLICY — V3
+All built-in questions supplied in this package are original ATM practice questions written for learning. They are not represented as official JAMB, WAEC, NECO or NABTEB past questions.
 
-1. Original practice questions must be clearly labelled as ATM practice questions.
-2. Never label generated or rewritten questions as official historical JAMB, WAEC, NECO or NABTEB past questions.
-3. Historical papers may be added only after checking the issuing body, year, subject, paper identity, accuracy and applicable permission/licensing.
-4. Every question should have four plausible options, one defensible answer and a clear explanation.
-5. A qualified subject reviewer should check factual accuracy, syllabus alignment, spelling and answer keys before public release.
-6. Report corrections to atmdigitalservice@gmail.com or WhatsApp 08133515448.
-7. Payment credentials and premium entitlement checks must remain server-side.
+Historical examination papers may be included only after checking source authenticity, copyright/licensing status and permission for republication. Record exam body, year, subject, source, permission/licence reference and reviewer for each authorised paper.
+
+Review educational accuracy, spelling, answer keys and explanations before public release. Invite qualified subject teachers to review advanced or syllabus-sensitive material.

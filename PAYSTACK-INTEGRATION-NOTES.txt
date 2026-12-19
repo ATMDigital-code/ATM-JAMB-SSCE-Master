@@ -1,41 +1,30 @@
-ATM JAMB & SSCE MASTER V2 — PAYSTACK GO-LIVE CHECKLIST
-====================================================
+ATM JAMB & SSCE MASTER V3 — PAYSTACK GO-LIVE CHECKLIST
+=====================================================
+Plan: ATM Master Premium | NGN 1,500/month | 150000 kobo | Paystack
 
-Selected plan
--------------
-Product: ATM Master Premium
-Price: NGN 1,500 per month
-Paystack amount: 150000 kobo
-Provider: Paystack
-
-Current status
+CURRENT STATUS
 --------------
-The V2 website is a static Progressive Web App. It does NOT yet collect payments or activate Premium automatically. This is intentional: a Paystack secret key must never be embedded in index.html, app.js, GitHub Pages source, or any other public frontend file.
+The GitHub Pages app does not collect payments or activate Premium automatically. This is intentional. Never put a Paystack secret key or webhook secret in index.html, GitHub, or any public frontend file.
 
-Required production work
-------------------------
-1. Create/verify the ATM business Paystack account and complete any required business verification.
-2. Create a monthly Paystack plan named ATM Master Premium for NGN 1,500 (150000 kobo). Save its plan_code on the backend only.
-3. Deploy a secure HTTPS backend (for example, a Node service with a persistent database).
-4. Backend endpoint: accept a signed-in student's email/account ID, initialise the transaction using the server-held Paystack secret key and the server-held plan code, and return only the checkout URL/access code/reference to the browser.
-5. After checkout, verify the transaction from the backend using the returned reference. Confirm status=success, amount=150000, currency=NGN, and that the reference has not already been fulfilled.
-6. Configure a Paystack webhook endpoint. Verify the Paystack signature against the raw request body before trusting events. Handle subscription.create, charge.success, invoice.payment_failed, subscription.not_renew and subscription.disable.
-7. Store subscription status, customer code, subscription code, start/renewal dates and payment references in a persistent database. Make webhook handling idempotent.
-8. Add student authentication. A browser-side flag or localStorage value must never grant Premium. Every protected API request must check the server-side entitlement.
-9. Add a student-facing cancellation/support route and publish clear renewal, refund and privacy terms before accepting recurring payments.
-10. Test the full subscription lifecycle with Paystack test keys before switching to live keys.
+REQUIRED BEFORE ACCEPTING MONEY
+--------------------------------
+1. Complete Paystack business verification and create the NGN 1,500 monthly plan. Keep plan_code server-side.
+2. Deploy an HTTPS backend and persistent database.
+3. Implement student identity/authentication and server-side entitlement checks. A browser/localStorage flag must never grant Premium.
+4. Backend initialises checkout using server-held secret key and returns only the checkout URL/reference.
+5. Verify each transaction server-side: successful status, NGN currency, exactly 150000 kobo, unique reference, correct customer and plan.
+6. Verify webhook signatures against the raw request body; make event processing idempotent. Handle subscription creation, successful charges, failed invoices, cancellation and disable events.
+7. Persist customer/subscription codes, status, payment references and renewal dates.
+8. Publish cancellation, refund, privacy and recurring-billing terms and provide support contact.
+9. Test the complete lifecycle with test keys before enabling live keys.
+10. Keep secrets in deployment environment variables and rotate any secret accidentally exposed.
 
-Official documentation
------------------------
-Subscriptions: https://paystack.com/docs/payments/subscriptions/
-Verify payments: https://paystack.com/docs/payments/verify-payments/
-Webhooks: https://paystack.com/docs/payments/webhooks/
-Accept payments: https://paystack.com/docs/payments/accept-payments/
+OFFICIAL DOCUMENTATION
+https://paystack.com/docs/payments/subscriptions/
+https://paystack.com/docs/payments/verify-payments/
+https://paystack.com/docs/payments/webhooks/
+https://paystack.com/docs/payments/accept-payments/
 
-Security rules
---------------
-- Never commit secret keys or webhook signing secrets to GitHub.
-- Store secrets as deployment environment variables.
-- Never grant Premium based only on a browser redirect or a screenshot/receipt.
-- Verify exact amount, currency, transaction status and unique reference server-side.
-- Verify webhook signatures and make event processing idempotent.
+REVENUE PATHS ALREADY DESCRIBED IN APP
+--------------------------------------
+Premium subscriptions, school/tutorial-centre group licences, teacher/tutor content partnerships, and education-focused sponsorship. These are enquiries only until contracts, delivery, payment and compliance processes are implemented.
