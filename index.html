@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b2259"><meta name="description" content="ATM JAMB & SSCE Master — Nigerian JAMB UTME and SSCE CBT exam preparation, original practice questions, study notes and offline learning."><meta name="keywords" content="jamb, ssce, utme, waec, neco, nigeria, cbt, exam-preparation, education, e-learning, javascript, html5, pwa, offline-learning, atm-digital-solutions"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./favicon-32.png" type="image/png"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><title>ATM JAMB &amp; SSCE MASTER V6</title></head><body>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b2259"><meta name="description" content="ATM JAMB & SSCE Master — Nigerian JAMB UTME and SSCE CBT exam preparation, original practice questions, study notes and offline learning."><meta name="keywords" content="jamb, ssce, utme, waec, neco, nigeria, cbt, exam-preparation, education, e-learning, javascript, html5, pwa, offline-learning, atm-digital-solutions"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./favicon-32.png" type="image/png"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><title>ATM JAMB &amp; SSCE MASTER V8</title></head><body>
 <style>/* phone-first study desk: one column, navy ATM identity, red action, yellow streak */
 :root{--bg:#f4f6fb;--card:#fff;--ink:#0d1b3d;--muted:#556080;--line:#d9deec;--navy:#0b2259;--red:#c8102e;--sun:#ffc928;--good:#0f7a43;--bad:#c8102e}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#081026;--card:#111c3b;--ink:#eef1fb;--muted:#a3adca;--line:#26345c;--navy:#1b3a86;--good:#4fd08a;--bad:#ff7b8c;color-scheme:dark}}
@@ -271,6 +271,7 @@ const SUBS=ORDER.filter(s=>BANK[s]),ENG='Use of English';
 let S={name:'',exam:'JAMB',subs:[],target:'',ans:0,right:0,days:[],hist:[],marks:[],topics:{},theme:'',onb:0,seen:0,pro:0,cbt:{d:'',n:0},miss:[],sp:[0,0],read:{},lib:{},fs:17,rm:'light',uid:'',last:null};
 try{const saved=localStorage.getItem(KEY)||localStorage.getItem(LEGACY_KEY)||localStorage.getItem('atm-master-v1');Object.assign(S,JSON.parse(saved)||{});if(saved&&!localStorage.getItem(KEY))localStorage.setItem(KEY,saved)}catch(e){}
 S.subs=S.subs.filter(s=>BANK[s]);
+S.planDone=S.planDone&&typeof S.planDone==='object'?S.planDone:{};S.planMinutes=Number(S.planMinutes)||60;
 // Legacy client-side Pro flags are not trusted; Premium requires server-side verification in a future release.
 S.pro=0;
 if(!S.uid)S.uid=Math.random().toString(36).slice(2,7).toUpperCase();
@@ -317,7 +318,7 @@ function home(){
  const last=S.last;
  view(`<header class="top"><div><div class="brand"><img src="./atm-app-icon-192.png" alt="ATM logo" style="width:34px;height:34px;vertical-align:middle;border-radius:9px;margin-right:7px"> ${S.exam} Master</div><h1>Hi, ${esc(S.name)}</h1>${S.target?`<p class="muted">Target ${esc(S.target)} out of 400</p>`:''}</div><div class="top-r"><div class="streak"><b>${streak()}</b>day streak</div><button class="soft sm" data-go="friends">Friends</button></div></header>
  ${last?`<button class="hero" data-act="resume"><small>Continue practice</small><strong>${esc(last.title)}</strong><span>Pick up where you stopped</span></button>`:`<button class="hero" data-go="mock"><small>Get started</small><strong>Start timed CBT</strong><span>Timer, calculator and question map</span></button>`}
- <div class="vault"><span class="pill">YOUR EXAM PREP HUB</span><strong>Prepare with confidence.</strong><span>Practise daily, understand mistakes and build exam speed.</span></div><div class="grid"><button class="tile" data-go="archive"><strong>Past Questions</strong><span>Year-by-year archive</span></button><button class="tile" data-go="mock"><strong>Timed CBT</strong><span>Full mock exam</span></button><button class="tile" data-go="library"><strong>Books &amp; Reading</strong><span>JAMB recommended titles</span></button><button class="tile" data-go="cbtguide"><strong>How to Use a Computer for CBT</strong><span>Beginner step-by-step guide</span></button><button class="tile" data-act="marks"><strong>Bookmarks</strong><span>${S.marks.length} saved</span></button><button class="tile" data-act="daily"><strong>Daily challenge</strong><span>10 mixed questions</span></button></div>
+ <div class="vault"><span class="pill">YOUR EXAM PREP HUB</span><strong>Prepare with confidence.</strong><span>Practise daily, understand mistakes and build exam speed.</span></div><div class="grid"><button class="tile" data-go="archive"><strong>Past Questions</strong><span>Year-by-year archive</span></button><button class="tile" data-go="mock"><strong>Timed CBT</strong><span>Full mock exam</span></button><button class="tile" data-go="library"><strong>Books &amp; Reading</strong><span>JAMB recommended titles</span></button><button class="tile" data-go="cbtguide"><strong>How to Use a Computer for CBT</strong><span>Beginner step-by-step guide</span></button><button class="tile" data-act="marks"><strong>Bookmarks</strong><span>${S.marks.length} saved</span></button><button class="tile" data-act="daily"><strong>Daily challenge</strong><span>10 mixed questions</span></button><button class="tile" data-go="studyplan"><strong>Study planner</strong><span>Build a 7-day revision routine</span></button></div>
  ${S.pro?'':`<button class="main" data-go="pro">Unlock ATM Premium</button>`}
  <button class="act violet" data-go="notes"><strong>Study syllabus notes</strong><span>Every topic, read a free sample now</span></button>
  <div class="notice"><b>Question status:</b> ATM V2 includes expanded original practice questions. Historical JAMB/WAEC/NECO papers will only be labelled as past questions when their source and publication permission are verified.</div><h3>Your subjects</h3>${filters()}<div class="brandline">ATM Digital Solutions & Services · Abdussalam Tahir Malumfashi</div>`,'home');curSrc=S.subs;listSubs();
@@ -464,10 +465,30 @@ function archive(){
  <h3>Official exam information</h3>${link('https://www.jamb.gov.ng/','JAMB official website','soft')}
  <p class="footnote">Historical availability differs by examination, subject and year. Each paper will show its source, permission status and verification before publication.</p>`,'home')
 }
+
+function studyplan(){
+ const mins=[30,45,60,90,120], target=Number(S.planMinutes)||60;
+ const start=new Date();start.setHours(0,0,0,0);
+ const dates=Array.from({length:7},(_,i)=>{const d=new Date(start);d.setDate(d.getDate()+i);return d});
+ const fmt=d=>d.toLocaleDateString('en-CA');
+ const subjects=S.subs.length?S.subs:SUBS;
+ const done=S.planDone||{};
+ const completed=dates.filter(d=>done[fmt(d)]).length;
+ const cards=dates.map((d,i)=>{const key=fmt(d),sub=subjects[i%subjects.length],isDone=!!done[key],label=i===0?'Today':i===1?'Tomorrow':d.toLocaleDateString(undefined,{weekday:'long'});return `<section class="card" style="padding:13px;margin:10px 0"><div class="row"><strong>${label}</strong><span>${d.toLocaleDateString(undefined,{day:'numeric',month:'short'})}</span></div><p style="margin:8px 0"><b>${esc(sub)}</b></p><p class="muted">Revise one topic, read your notes, then answer practice questions for ${target} minutes.</p><button class="${isDone?'soft':'main'} wide" data-plandone="${key}">${isDone?'✓ Completed — undo':'Mark today’s study as complete'}</button></section>`}).join('');
+ view(`${head('7-day study planner','home')}
+ <div class="vault"><span class="pill">YOUR WEEKLY ROUTINE</span><strong>${completed} of 7 study days completed</strong><span>Choose a realistic daily target. Your checklist is saved on this device.</span></div>
+ <h3>Daily study target</h3><div class="chips">${mins.map(n=>`<button class="chip ${n===target?'on':''}" data-planmin="${n}">${n} min</button>`).join('')}</div>
+ <h3>This week’s revision plan</h3>
+ <p class="muted">Your selected subjects are rotated across the week. For each day, revise a topic, study the explanation and complete practice questions.</p>
+ ${cards}
+ <div class="notice"><b>Study tip:</b> Take short breaks. Focus on understanding your mistakes instead of memorising answers. If you miss a day, continue with the next study day.</div>
+ <button class="soft wide" data-go="progress">View my learning progress</button>`,'home')
+}
 function more(){
  view(`<h1>More</h1><button class="row" data-go="archive"><strong>Past-question archive</strong><span>JAMB • WAEC • NECO ›</span></button><button class="row" data-go="library"><strong>JAMB Books &amp; Reading Library</strong><span>16 subjects ›</span></button>
  <button class="row" data-go="cbtguide"><strong>How to Use a Computer for CBT</strong><span>Beginner guide and practice centre ›</span></button>
  <button class="row" data-go="setup"><strong>My subjects and target</strong><span>${S.subs.length} subjects ›</span></button>
+ <button class="row" data-go="studyplan"><strong>My 7-day study planner</strong><span>Daily goals and revision checklist ›</span></button>
  <button class="row" data-act="calc"><strong>Calculator</strong><span>›</span></button>
  <button class="row" data-go="pro"><strong>ATM Master Pro</strong><span>${S.pro?'Active':'₦1,500/month ›'}</span></button>
  <button class="row" data-act="theme"><strong>Light or dark mode</strong><span>Switch</span></button>
@@ -513,7 +534,7 @@ function about(){view(`${head('About','more')}<div class="brand"><img src="./atm
  <h3>GitHub topics</h3><p class="muted">Project discovery tags:</p><div class="chips">${['jamb','ssce','utme','waec','neco','nigeria','cbt','exam-preparation','education','e-learning','javascript','html5','pwa','offline-learning','atm-digital-solutions'].map(x=>`<span class="chip">${x}</span>`).join('')}</div>
  <p class="muted">Independent practice app. Not affiliated with or endorsed by JAMB, WAEC, NECO or NABTEB. Questions are original practice questions, not official past papers.</p>`,'more')}
 function privacy(){view(`${head('Privacy policy','more')}<p>ATM JAMB/SSCE Master stores your name, subjects, scores and settings on your own phone, in your browser storage.</p><p>This version does not create online student accounts or upload your study records to a server. It does not currently display advertisements. If online accounts, payments or analytics are introduced later, this policy must be updated first.</p><p>When you tap WhatsApp links, the message you send goes to WhatsApp and to us, only if you choose to send it.</p><p>Clearing your browser data removes your progress from this phone.</p><p>Questions? Message 08133515448.</p>`,'more')}
-const ROUTE={home,practice,progress,more,setup,mock,friends,library,notes,pro,about,privacy,archive,cbtguide};
+const ROUTE={home,practice,progress,more,setup,mock,friends,library,notes,pro,about,privacy,archive,cbtguide,studyplan};
 
 let SIM={step:0,score:0};
 const SIM_TASKS=[
@@ -539,6 +560,8 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
  if(d.onb!==undefined){const n=+d.onb;if(n>2){S.onb=1;save();return setup()}return onb(n)}
  if(d.go)return ROUTE[d.go]();
+ if(d.planmin){S.planMinutes=+d.planmin;save();return studyplan()}
+ if(d.plandone){S.planDone=S.planDone||{};if(S.planDone[d.plandone])delete S.planDone[d.plandone];else S.planDone[d.plandone]=1;save();return studyplan()}
  if(d.cat){cat=d.cat;return ROUTE[page]()}
  if(d.exam||d.sub){S.name=$('#name').value;S.target=$('#target')?$('#target').value:S.target;if(d.exam){S.exam=d.exam;S.subs=[]}else S.subs=S.subs.includes(d.sub)?S.subs.filter(x=>x!==d.sub):[...S.subs,d.sub];return setup()}
  if(d.open)return subject(d.open);

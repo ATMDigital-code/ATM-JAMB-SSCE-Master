@@ -1,0 +1,11 @@
+ATM JAMB & SSCE MASTER — V8 CHANGELOG
+
+1. Added a seven-day revision planner.
+2. Added daily study targets: 30, 45, 60, 90 and 120 minutes.
+3. Automatically rotates through the learner's selected subjects.
+4. Added daily completion and undo controls.
+5. Saves planner progress locally and preserves it in the existing app backup/export data.
+6. Added planner entry points on Home and More.
+7. Updated service-worker cache name to atm-master-v8.
+
+The app remains a static GitHub Pages/PWA package. Planner data is stored on the learner's device; it is not cloud-synchronised.

@@ -16,3 +16,13 @@ V5 UPDATE: Adds a complete beginner guide to using a computer for CBT, including
 V6 UPDATE: Adds an interactive five-step computer/CBT simulator with instant feedback and a score. It is a learning simulation, not the actual JAMB examination software.
 
 V7 UPDATE: Corrects the practice-centre name everywhere to A S DANYARO INTERNET CAFE AND GRAPHICS DESIGN. The address and contact number remain as supplied by the app owner.
+
+V8 UPDATE
+- Adds a 7-day study planner to the Home screen and More menu.
+- Learners can choose a daily study target (30, 45, 60, 90 or 120 minutes).
+- The planner rotates through the learner's selected subjects and provides a daily completion checklist.
+- Study-plan settings and completed days are saved locally on the learner's device.
+- Existing V7 branding and A S DANYARO INTERNET CAFE AND GRAPHICS DESIGN practice-centre details are retained.
+
+UPLOAD
+Upload all files in this folder to the root of the existing GitHub Pages repository and replace the previous versions.
