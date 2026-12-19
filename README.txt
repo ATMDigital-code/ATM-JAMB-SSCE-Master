@@ -1,4 +1,4 @@
-ATM JAMB & SSCE MASTER V4
+ATM JAMB & SSCE MASTER V5
 
 Upload every file in this folder to the root of the GitHub Pages repository, replacing previous versions.
 
@@ -10,3 +10,5 @@ ONLINE SERVICES STATUS
 This static GitHub Pages package does not implement secure online accounts, cloud sync, or live Paystack subscription verification. Those require a separately deployed backend, database, provider credentials and webhook configuration. Never place Paystack secret keys in browser code or GitHub Pages files.
 
 Copyright: Original ATM practice questions and notes remain distinct from official JAMB past papers. Do not redistribute copyrighted textbooks without permission.
+
+V5 UPDATE: Adds a complete beginner guide to using a computer for CBT, including mouse and keyboard skills, question navigation, timer, calculator, review and submission advice. It also includes the Danyaro Internet Cafe and Graphics Design practice invitation and contact details supplied by the app owner.
