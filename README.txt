@@ -1,4 +1,4 @@
-ATM JAMB & SSCE MASTER V9
+ATM JAMB & SSCE MASTER V10
 
 A Nigerian JAMB and SSCE Examination Preparation Platform
 ATM Digital Solutions & Services
@@ -40,3 +40,12 @@ UPLOAD
 5. Commit the changes and wait for GitHub Pages to rebuild.
 
 Do not upload the outer folder as a nested folder if the repository currently serves index.html from its root.
+
+
+V10 UPDATE
+- Adds 64 original, explanation-backed practice questions: four new questions for each of the 16 supported subjects.
+- New items automatically appear in the existing subject practice, timed CBT, missed-question review and JAMB Practice page.
+- All additions are labelled ATM Practice Questions, not official historical past papers.
+- Existing V9 features and illustrations are retained.
+- Service-worker cache updated to atm-master-v10.
+- Paystack remains planned and requires secure backend deployment and testing.

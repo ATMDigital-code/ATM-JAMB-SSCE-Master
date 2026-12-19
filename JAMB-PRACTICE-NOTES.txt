@@ -7,3 +7,5 @@ JAMB UTME PRACTICE PAGE
 - No third-party question PDFs or copyrighted question banks are bundled.
 - Subject combinations and current syllabus details must be checked on the official JAMB website and IBASS.
 - External links are third-party resources and are not owned or endorsed by ATM Digital Solutions.
+
+V10: The original ATM question bank has been expanded by 64 new questions, four per supported subject. These are original practice questions, not official past papers.

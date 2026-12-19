@@ -1,0 +1,7 @@
+V10 QUESTION BANK NOTES
+
+This release adds 64 original ATM Practice Questions: four questions for each of the 16 supported subjects. Every item has four answer choices and a short explanation. The app shuffles the choices for display while preserving the keyed correct answer.
+
+The questions are not extracted from official past papers and must not be described as historical JAMB, WAEC, NECO or NABTEB questions. Subject coverage is a revision supplement, not a complete syllabus map. Candidates should confirm their exam subject combination, topics and prescribed texts from the relevant official examination body.
+
+Known distinction: Islamic Religious Studies and Christian Religious Studies are part of the app's broader SSCE subject catalogue; candidates should confirm whether a subject is available and relevant to their specific UTME combination using current JAMB guidance.

@@ -1,0 +1,14 @@
+ATM JAMB & SSCE MASTER — V10 CHANGELOG
+
+1. Added 64 new original practice questions, four for each of the 16 supported subjects.
+2. Each new question includes four answer options and an explanation.
+3. New coverage includes English grammar and comprehension; Mathematics algebra, trigonometry, statistics and sets; Biology ecology, osmosis and physiology; Chemistry equations, organic chemistry and separation; Physics motion, electricity and heat; and syllabus-aligned topics across the remaining subjects.
+4. Questions are mixed into the existing subject banks, so topic practice, timed CBT, missed-question review and the JAMB practice page can use them.
+5. Questions are clearly ATM Practice Questions, not official JAMB/WAEC/NECO past questions.
+6. No third-party question collection or copyrighted past-paper bank is republished.
+7. Existing V9 illustrations, JAMB practice page, computer guide, book catalogue, branding, progress tools and other features are retained.
+8. Service-worker cache updated to atm-master-v10.
+9. Paystack Premium remains planned and requires a secure backend; no live payment processing is claimed.
+
+CONTENT NOTE
+These are original learning questions written for practice. Learners should use the current official syllabus and examination guidance for full coverage. Religious-studies questions are introductory revision items and should be checked against the applicable examination syllabus and prescribed texts.
