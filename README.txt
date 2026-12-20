@@ -1,4 +1,6 @@
-ATM JAMB & SSCE MASTER V10
+ATM JAMB & SSCE MASTER V11
+
+ATM JAMB & SSCE MASTER V11
 
 A Nigerian JAMB and SSCE Examination Preparation Platform
 ATM Digital Solutions & Services
@@ -49,3 +51,14 @@ V10 UPDATE
 - Existing V9 features and illustrations are retained.
 - Service-worker cache updated to atm-master-v10.
 - Paystack remains planned and requires secure backend deployment and testing.
+
+
+V11 QUESTION BANK CORRECTION
+- Corrects the V10 question-bank replacement bug.
+- Restores all 20 questions per subject from V9.
+- Appends the four V10 questions per subject rather than replacing the bank.
+- Adds six further original questions per subject.
+- Verified total: 30 questions per subject × 16 subjects = 480 questions.
+- Each question includes four answer options and an explanation.
+- New content is labelled ATM Practice Questions, not official past papers.
+- Service-worker cache updated to atm-master-v11.

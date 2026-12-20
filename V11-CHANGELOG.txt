@@ -1,0 +1,22 @@
+ATM JAMB & SSCE MASTER — V11 CORRECTION AND QUESTION BANK EXPANSION
+
+IMPORTANT CORRECTION
+V10 accidentally used Object.assign to replace each complete subject question bank with a short four-question set. This release corrects that mistake. It restores the full V9 question bank (20 questions per subject), retains the four V10 additions per subject by appending them instead of replacing, and adds six further original questions per subject.
+
+VERIFIED QUESTION TOTAL
+- 30 questions in each of the 16 supported subjects.
+- 480 questions in total.
+- All earlier V9 questions are retained.
+- The four V10 questions per subject are retained as additions.
+- Six new original questions are added per subject.
+- Each question has four options and an explanation.
+- Correct answers remain the first option in the source bank; the app shuffles displayed options while retaining answer mapping.
+
+CONTENT STATUS
+All new additions are original ATM Practice Questions. They are not labelled as official JAMB, WAEC or NECO past questions. Use current official syllabuses and prescribed texts to guide full examination preparation.
+
+OTHER FEATURES
+The V10 app features, CBT practice page, computer training diagrams, books library, branding, practice-centre information, study tools and backend/payment planning notes are retained. Paystack remains planned and is not live without secure backend deployment and verification.
+
+UPLOAD
+Extract the ZIP and upload all files inside ATM-JAMB-SSCE-Master-main to the repository root, replacing previous files. Do not upload the containing folder as a nested folder.
