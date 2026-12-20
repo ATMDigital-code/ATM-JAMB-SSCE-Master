@@ -1,0 +1,25 @@
+ATM MASTER — PAST QUESTION CONTENT AND LICENSING
+
+Current app content
+- Built-in question bank: 480 original ATM Practice Questions (30 in each of 16 subjects).
+- These are not represented as official JAMB past questions.
+
+Before adding historical JAMB papers to the app
+1. Obtain a source copy from a reliable, traceable source.
+2. Confirm the examination body, year, subject and exact paper.
+3. Confirm whether the material may be reproduced and distributed inside a third-party mobile/web app, including commercial use if Premium is offered.
+4. Obtain written permission or a licence from the relevant rights holder/publisher. A public web page, paid personal-use access or permission to read/print in class is not necessarily permission to republish in an app.
+5. Record the permission reference, allowed uses, attribution, expiry and contact details.
+6. Have a qualified subject reviewer verify transcription, answer key and explanations.
+7. Add metadata to every item: exam body, year, subject, paper/source ID, rights status and reviewer.
+
+External study resources linked in V13
+- JAMB: https://www.jamb.gov.ng/
+- JAMB IBASS: https://ibass.jamb.gov.ng/
+- Stepwise: https://stepwise.ng/ (its own published terms prohibit republishing its questions without written permission)
+- Myschool: https://myschool.ng/latest-jamb-cbt-practice-mobile-app-free-download
+- StudentFirst: https://studentfirst.ng/jamb/past-questions-pdf
+- Skolra: https://skolra.ng/jamb-past-questions
+- SureLearning: https://www.surelearning.com.ng/past-questions
+
+JAMB has publicly warned candidates about fraudulent “digital questions” claims. Do not market leaked/live questions or imply any provider is endorsed by JAMB without evidence.

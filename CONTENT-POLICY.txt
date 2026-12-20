@@ -4,3 +4,7 @@ All built-in questions supplied in this package are original ATM practice questi
 Historical examination papers may be included only after checking source authenticity, copyright/licensing status and permission for republication. Record exam body, year, subject, source, permission/licence reference and reviewer for each authorised paper.
 
 Review educational accuracy, spelling, answer keys and explanations before public release. Invite qualified subject teachers to review advanced or syllabus-sensitive material.
+
+
+V13 HISTORICAL QUESTION RULE
+Do not copy third-party question collections into ATM Master solely because they are publicly viewable, downloadable, or sold for personal study. Obtain written permission/licence covering republication in this app and any commercial/Premium distribution. Keep source and permission records for every licensed paper. Until then, link to the publisher's own page and clearly label built-in material as original ATM Practice Questions.

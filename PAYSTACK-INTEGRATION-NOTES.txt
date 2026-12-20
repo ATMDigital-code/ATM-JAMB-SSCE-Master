@@ -1,30 +1,43 @@
-ATM JAMB & SSCE MASTER V3 — PAYSTACK GO-LIVE CHECKLIST
-=====================================================
-Plan: ATM Master Premium | NGN 1,500/month | 150000 kobo | Paystack
+ATM MASTER — PAYSTACK IMPLEMENTATION PLAN (V13)
 
-CURRENT STATUS
---------------
-The GitHub Pages app does not collect payments or activate Premium automatically. This is intentional. Never put a Paystack secret key or webhook secret in index.html, GitHub, or any public frontend file.
+PRICE
+- Planned Premium price: NGN 1,500 per month.
+- Amount in kobo: 150000.
 
-REQUIRED BEFORE ACCEPTING MONEY
---------------------------------
-1. Complete Paystack business verification and create the NGN 1,500 monthly plan. Keep plan_code server-side.
-2. Deploy an HTTPS backend and persistent database.
-3. Implement student identity/authentication and server-side entitlement checks. A browser/localStorage flag must never grant Premium.
-4. Backend initialises checkout using server-held secret key and returns only the checkout URL/reference.
-5. Verify each transaction server-side: successful status, NGN currency, exactly 150000 kobo, unique reference, correct customer and plan.
-6. Verify webhook signatures against the raw request body; make event processing idempotent. Handle subscription creation, successful charges, failed invoices, cancellation and disable events.
-7. Persist customer/subscription codes, status, payment references and renewal dates.
-8. Publish cancellation, refund, privacy and recurring-billing terms and provide support contact.
-9. Test the complete lifecycle with test keys before enabling live keys.
-10. Keep secrets in deployment environment variables and rotate any secret accidentally exposed.
+TWO PAYMENT MODELS
+A. Automatic recurring subscription
+- Create a NGN 1,500 monthly plan in Paystack Dashboard or API.
+- Paystack's current subscription documentation says recurring subscriptions in Nigeria support Card and Direct Debit.
+- Initialize a transaction with the plan code from the backend.
+- Process subscription creation, successful charge, failed invoice, disable and cancellation events.
+- Clearly disclose recurring billing and provide a cancellation route.
 
-OFFICIAL DOCUMENTATION
+B. One-time 30-day Premium pass
+- Initialize a one-time NGN 1,500 transaction from the backend.
+- The customer is not automatically rebilled.
+- On verified success, store an entitlement expiry 30 days after the approved activation date.
+- Paystack payment channels vary by account and transaction configuration; expose only channels enabled for ATM's merchant account.
+
+SECURITY REQUIREMENTS FOR BOTH MODELS
+- Static GitHub Pages cannot securely hold a Paystack secret key or verify payments.
+- Deploy an HTTPS backend and database.
+- Keep PAYSTACK_SECRET_KEY in server environment variables only.
+- Backend initializes the transaction using the authenticated account and fixed server-side amount.
+- Verify transaction reference with Paystack server-to-server; require success, NGN currency and exactly 150000 kobo for the monthly one-time payment.
+- Verify webhook signature using the raw request body and secret key. Make event processing idempotent.
+- Never unlock Premium from a URL query string, client callback, localStorage flag or screenshot/receipt supplied by a user.
+- Store customer, transaction reference, plan/subscription code, status, start and expiry/next billing dates.
+- Provide payment receipts, cancellation/refund information, privacy notice, support process and account deletion/export.
+- Test all cases with Paystack test keys before switching to live keys.
+
+GO-LIVE BLOCKERS
+- ATM's Paystack merchant account and business verification must be completed by the owner.
+- A backend host and database must be selected and deployed.
+- Backend URLs, public site origin, webhook URL, plan code and test results must be configured.
+- Do not send secret keys in chat and never commit them to GitHub.
+
+OFFICIAL REFERENCES
 https://paystack.com/docs/payments/subscriptions/
+https://paystack.com/docs/payments/accept-payments/
 https://paystack.com/docs/payments/verify-payments/
 https://paystack.com/docs/payments/webhooks/
-https://paystack.com/docs/payments/accept-payments/
-
-REVENUE PATHS ALREADY DESCRIBED IN APP
---------------------------------------
-Premium subscriptions, school/tutorial-centre group licences, teacher/tutor content partnerships, and education-focused sponsorship. These are enquiries only until contracts, delivery, payment and compliance processes are implemented.

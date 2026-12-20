@@ -1,4 +1,4 @@
-const CACHE_NAME = 'atm-master-v12';
+const CACHE_NAME = 'atm-master-v13';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon.svg','./atm-app-icon-192.png','./atm-app-icon-512.png','./apple-touch-icon.png','./favicon-32.png'];
 self.addEventListener('install', event => { event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', event => { event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith('atm-master-') && key !== CACHE_NAME).map(key => caches.delete(key)))).then(() => self.clients.claim())); });

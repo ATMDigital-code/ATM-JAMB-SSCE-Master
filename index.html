@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b2259"><meta name="description" content="ATM JAMB & SSCE Master — Nigerian JAMB UTME and SSCE CBT exam preparation, original practice questions, study notes and offline learning."><meta name="keywords" content="jamb, ssce, utme, waec, neco, nigeria, cbt, exam-preparation, education, e-learning, javascript, html5, pwa, offline-learning, atm-digital-solutions"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./favicon-32.png" type="image/png"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><title>ATM JAMB &amp; SSCE MASTER V12</title></head><body>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b2259"><meta name="description" content="ATM JAMB & SSCE Master — Nigerian JAMB UTME and SSCE CBT exam preparation, original practice questions, study notes and offline learning."><meta name="keywords" content="jamb, ssce, utme, waec, neco, nigeria, cbt, exam-preparation, education, e-learning, javascript, html5, pwa, offline-learning, atm-digital-solutions"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./favicon-32.png" type="image/png"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><title>ATM JAMB &amp; SSCE MASTER V13</title></head><body>
 <style>/* phone-first study desk: one column, navy ATM identity, red action, yellow streak */
 :root{--bg:#f4f6fb;--card:#fff;--ink:#0d1b3d;--muted:#556080;--line:#d9deec;--navy:#0b2259;--red:#c8102e;--sun:#ffc928;--good:#0f7a43;--bad:#c8102e}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#081026;--card:#111c3b;--ink:#eef1fb;--muted:#a3adca;--line:#26345c;--navy:#1b3a86;--good:#4fd08a;--bad:#ff7b8c;color-scheme:dark}}
@@ -57,10 +57,36 @@ a.main.linkbtn{background:var(--red);color:#fff;font-weight:700}
 .hall-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hall-actions button{margin:0}.keycap{display:inline-grid;place-items:center;min-width:30px;padding:4px 7px;margin:2px;border:1px solid var(--line);border-bottom-width:3px;border-radius:7px;background:var(--card);font-weight:800}
 .readiness{display:flex;gap:9px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}.readiness input{width:20px;height:20px;flex:0 0 20px;margin:2px 0}
 
+
+/* V13 install prompt */
+.install-backdrop{position:fixed;inset:0;z-index:10000;background:rgba(5,13,35,.68);display:flex;align-items:flex-end;justify-content:center;padding:14px;padding-bottom:max(14px,env(safe-area-inset-bottom));}
+.install-backdrop[hidden]{display:none}
+.install-sheet{width:min(100%,480px);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 18px 60px rgba(0,0,0,.28);max-height:85vh;overflow:auto}
+.install-sheet .install-icon{width:58px;height:58px;border-radius:16px;object-fit:cover;float:left;margin:0 13px 8px 0}
+.install-sheet h2{font-size:1.2rem;margin:5px 0 8px}
+.install-sheet p,.install-sheet li{font-size:.92rem;color:var(--muted)}
+.install-sheet .install-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}
+.install-sheet .install-actions button:first-child{background:var(--red);color:white;border-color:var(--red)}
+.install-pill{display:inline-block;background:#e9efff;color:#18366d;padding:4px 9px;border-radius:999px;font-size:.72rem;font-weight:800}
+.resource-card{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:13px;margin:10px 0}
+.resource-card p{margin:5px 0;color:var(--muted);font-size:.88rem}
+.payment-choice{border:1px solid var(--line);border-radius:14px;padding:13px;margin:10px 0;background:var(--card)}
+.payment-choice strong{display:block;margin-bottom:5px}
+
 </style>
 <main id="app"></main>
 <nav id="nav" hidden><button data-go="home">Home</button><button data-go="practice">Practice</button><button data-go="progress">Progress</button><button data-go="more">More</button></nav>
 <div id="calc" hidden></div><div id="ask" hidden></div>
+<div id="installPopup" class="install-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="installTitle">
+ <section class="install-sheet">
+  <img class="install-icon" src="./atm-app-icon-192.png" alt="ATM Master app icon">
+  <span class="install-pill">LEARN ANYWHERE</span>
+  <h2 id="installTitle">Install ATM JAMB &amp; SSCE MASTER</h2>
+  <p>Keep the learning app on your home screen for quicker access. Your existing offline learning features remain available after the app is installed and its files have been cached.</p>
+  <div id="installSteps" class="notice" style="margin:10px 0">Choose Install to add ATM Master to your device.</div>
+  <div class="install-actions"><button type="button" data-act="installNow" id="installNow">Install app</button><button type="button" class="soft" data-act="installDismiss">Not now</button></div>
+ </section>
+</div>
 <script>const BANK={
 "Use of English":[
 ["Concord","Neither the teacher nor the students ___ in the hall.",["were","was","is","has"],"With neither...nor, the verb agrees with the nearer subject, 'the students', which is plural."],
@@ -389,11 +415,11 @@ function home(){
  const last=S.last;
  view(`<header class="top"><div><div class="brand"><img src="./atm-app-icon-192.png" alt="ATM logo" style="width:34px;height:34px;vertical-align:middle;border-radius:9px;margin-right:7px"> ${S.exam} Master</div><h1>Hi, ${esc(S.name)}</h1>${S.target?`<p class="muted">Target ${esc(S.target)} out of 400</p>`:''}</div><div class="top-r"><div class="streak"><b>${streak()}</b>day streak</div><button class="soft sm" data-go="friends">Friends</button></div></header>
  ${last?`<button class="hero" data-act="resume"><small>Continue practice</small><strong>${esc(last.title)}</strong><span>Pick up where you stopped</span></button>`:`<button class="hero" data-go="mock"><small>Get started</small><strong>Start timed CBT practice</strong><span>Timer, calculator and question map</span></button>`}
- <div class="vault"><span class="pill">YOUR EXAM PREP HUB</span><strong>Prepare with confidence.</strong><span>Practise daily, understand mistakes and build exam speed.</span></div><div class="grid"><button class="tile" data-go="jambPractice"><strong>JAMB Practice</strong><span>Subject practice and resources</span></button><button class="tile" data-go="archive"><strong>Past Questions</strong><span>Year-by-year archive</span></button><button class="tile" data-go="mock"><strong>Timed CBT</strong><span>Multi-subject practice session</span></button><button class="tile" data-go="library"><strong>Books &amp; Reading</strong><span>Subject reading suggestions</span></button><button class="tile" data-go="cbtguide"><strong>How to Use a Computer for CBT</strong><span>Beginner step-by-step guide</span></button><button class="tile" data-act="marks"><strong>Bookmarks</strong><span>${S.marks.length} saved</span></button><button class="tile" data-act="daily"><strong>Daily challenge</strong><span>10 mixed questions</span></button><button class="tile" data-go="studyplan"><strong>Study planner</strong><span>Build a 7-day revision routine</span></button></div>
+ <div class="vault"><span class="pill">YOUR EXAM PREP HUB</span><strong>Prepare with confidence.</strong><span>Practise daily, understand mistakes and build exam speed.</span></div><button class="soft wide" data-go="install">📲 Install ATM Master on this device</button><div class="grid"><button class="tile" data-go="jambPractice"><strong>JAMB Practice</strong><span>Subject practice and resources</span></button><button class="tile" data-go="archive"><strong>Past Questions</strong><span>Year-by-year archive</span></button><button class="tile" data-go="mock"><strong>Timed CBT</strong><span>Multi-subject practice session</span></button><button class="tile" data-go="library"><strong>Books &amp; Reading</strong><span>Subject reading suggestions</span></button><button class="tile" data-go="cbtguide"><strong>How to Use a Computer for CBT</strong><span>Beginner step-by-step guide</span></button><button class="tile" data-act="marks"><strong>Bookmarks</strong><span>${S.marks.length} saved</span></button><button class="tile" data-act="daily"><strong>Daily challenge</strong><span>10 mixed questions</span></button><button class="tile" data-go="studyplan"><strong>Study planner</strong><span>Build a 7-day revision routine</span></button></div>
  ${S.pro?'':`<button class="main" data-go="pro">Unlock ATM Premium</button>`}
  <button class="act violet" data-go="notes"><strong>Study syllabus notes</strong><span>Every topic, read a free sample now</span></button>
  <div class="notice"><b>Question status:</b> ATM V2 includes expanded original practice questions. Historical JAMB/WAEC/NECO papers will only be labelled as past questions when their source and publication permission are verified.</div><h3>Your subjects</h3>${filters()}<div class="brandline">ATM Digital Solutions & Services · Abdussalam Tahir Malumfashi</div>`,'home');curSrc=S.subs;listSubs();
- if(!S.seen)ask('<strong>Welcome to ATM JAMB/SSCE Master</strong><br>Practise by topic, sit timed mocks, keep your streak and track your progress. See a wrong answer? Tap Report a problem on the question.','Let us start','seen',1)}
+ if(!S.seen)ask('<strong>Welcome to ATM JAMB/SSCE Master</strong><br>Practise by topic, sit timed mocks, keep your streak and track your progress. See a wrong answer? Tap Report a problem on the question.','Let us start','seen',1);else setTimeout(()=>showInstallPopup(false),4500)}
 function practice(){
  view(`<h1>Practice</h1><button class="row" data-go="jambPractice"><strong>JAMB UTME Practice</strong><span>Choose subject and practise ›</span></button><button class="row" data-go="archive"><strong>📚 Past-question archive</strong><span>Browse years ›</span></button><p class="footnote">Current practice bank contains original learning questions, not official historical examination papers.</p><button class="act dark" data-go="mock"><strong>Start timed CBT practice</strong><span>${S.subs.length} selected subjects · timed practice</span></button>
  <button class="act green" data-act="missed"><strong>Practise missed questions</strong><span>${S.miss.length} waiting for another try</span></button>
@@ -515,18 +541,23 @@ function friends(){
  ${link(share('My ATM Master progress: '+S.ans+' questions answered, '+(S.ans?Math.round(S.right/S.ans*100):0)+'% accuracy, '+streak()+' day streak. Can you beat me?'),'Share my progress')}
  <p class="muted">Seeing your friends' live progress inside the app needs an online service. It is planned for a later version. For now, share scores on WhatsApp.</p>`,'home')}
 function pro(){
- view(`${head('ATM Master Premium','more')}<div class="score"><b>₦1,500</b><span>per month · ATM Premium</span></div>
- <div class="feature"><span>📚</span><div><b>Expanded question practice</b><small>More original JAMB and SSCE practice sets across all 16 subjects.</small></div></div>
+ view(`${head('ATM Master Premium','more')}<div class="score"><b>₦1,500</b><span>per month · planned ATM Premium price</span></div>
+ <div class="feature"><span>📚</span><div><b>Expanded question practice</b><small>Additional original JAMB and SSCE practice sets as they are reviewed and released.</small></div></div>
  <div class="feature"><span>📝</span><div><b>Advanced CBT practice</b><small>More mock sessions, topic-focused revision and exam simulations.</small></div></div>
  <div class="feature"><span>📈</span><div><b>Detailed performance insights</b><small>Identify weak topics and plan what to revise next.</small></div></div>
  <div class="feature"><span>📖</span><div><b>Premium study materials</b><small>Structured revision notes and downloadable learning resources as they are published.</small></div></div>
- <div class="notice"><b>Paystack integration is not live yet.</b><br>This GitHub Pages app has no secure payment server. Do not enter card details or transfer money for in-app activation until ATM publishes its official checkout link. Premium access will only activate after server-side payment verification.</div>
- <button class="main" data-act="premiumWaitlist">Join Premium launch list</button>
- <h3>Pay with confidence</h3><p class="footnote">Planned payment provider: Paystack. Price: ₦1,500 per month. Automatic renewal will only be enabled after the subscription plan, cancellation process and webhook verification have been tested.</p>
+ <div class="notice"><b>Payment status: preparation only — checkout is not live.</b><br>This GitHub Pages app has no secure payment server or online entitlement database. Do not send money to a personal account or enter card details for in-app activation. Premium will activate only after ATM's backend verifies the payment with Paystack.</div>
+ <h3>Planned payment choices</h3>
+ <div class="payment-choice"><strong>1. Automatic monthly renewal</strong><p class="muted">Paystack recurring subscriptions. In Nigeria, Paystack documents Card and Direct Debit as supported recurring methods. The customer must be shown the renewal terms and cancellation process before authorising recurring charges.</p><span class="pill">₦1,500 / month</span></div>
+ <div class="payment-choice"><strong>2. Pay monthly by choice</strong><p class="muted">A one-time ₦1,500 checkout can be used for a 30-day Premium pass. The customer pays again when they choose to renew. Bank transfer, USSD or other channels may be offered only if enabled for ATM's Paystack account. The backend must verify each payment before granting access.</p><span class="pill">No automatic renewal</span></div>
+ <div class="notice"><b>Security promise:</b> Paystack secret keys will stay on the server, never in this app or GitHub. A payment success screen alone cannot unlock Premium; the server must verify the reference, amount and currency and process signed webhooks.</div>
+ <button class="main" data-act="premiumWaitlist">Notify me when secure payment is ready</button>
+ <h3>What happens after payment?</h3><ol><li>Pay through ATM's official Paystack checkout.</li><li>ATM's server verifies the transaction with Paystack.</li><li>Your Premium access period is recorded against your account.</li><li>You receive a payment confirmation and expiry/renewal details.</li><li>You can request help or cancellation through the published support channel.</li></ol>
+ <p class="footnote">The price and payment choices above are planned terms, not a live offer. No payment should be made until the official checkout is published. Read Paystack's <a href="https://paystack.com/docs/payments/subscriptions/" target="_blank" rel="noopener">subscription documentation</a> and <a href="https://paystack.com/docs/payments/accept-payments/" target="_blank" rel="noopener">payment documentation</a>.</p>
  <h3>Earn with ATM</h3><div class="feature"><span>🤝</span><div><b>School and tutorial-centre partners</b><small>Enquire about group licences and institutional access.</small></div></div>
  <div class="feature"><span>👩‍🏫</span><div><b>Teacher and tutor partnerships</b><small>Qualified educators can propose paid lessons and original learning materials.</small></div></div>
  <div class="feature"><span>📣</span><div><b>Advertising and sponsorship</b><small>Education-focused organisations can enquire about suitable sponsorship placements.</small></div></div>
- ${link(wa('Hello ATM Digital Solutions, I want to join the ATM Premium launch list at ₦1,500 per month. My learner ID is '+S.uid+'. Please notify me when secure Paystack checkout is available.'),'WhatsApp ATM about Premium','soft')}
+ ${link(wa('Hello ATM Digital Solutions, please notify me when secure ATM Premium Paystack checkout is ready. My learner ID is '+S.uid+'.'),'WhatsApp ATM about Premium','soft')}
  ${link(wa('Hello ATM Digital Solutions, I want to discuss a school, tutor or sponsorship partnership for ATM JAMB & SSCE MASTER.'),'Discuss a business partnership','soft')}
  <p class="footnote">ATM Digital Solutions & Services · Learn • Collaborate • Achieve.</p>`,'more')}
 
@@ -536,7 +567,7 @@ function jambPractice(){
  const years=Array.from({length:8},(_,i)=>2027-i).map(y=>`<option>${y}</option>`).join('');
  view(`${head('JAMB UTME Practice','home')}
  <div class="vault"><span class="pill">ATM JAMB PRACTICE</span><strong>Build confidence before your UTME.</strong><span>Practise up to 30 questions per subject, learn from explanations and improve your speed.</span></div>
- <div class="notice"><b>Question authenticity:</b> These are original ATM Practice Questions, not official JAMB past questions. Historical papers are only identified by year when their source and reuse permission are verified.</div>
+ <div class="notice"><b>Question authenticity:</b> The 480 built-in questions are original ATM Practice Questions, not official JAMB past questions. We will only place genuine historical papers inside this app after checking their source and obtaining written permission to republish them.</div>
  <h3>Choose your practice session</h3>
  <label for="jambSubject">Subject</label><select id="jambSubject">${subjects}</select>
  <label for="jambQuestionCount">Number of questions</label><select id="jambQuestionCount"><option value="10">10 questions</option><option value="20" selected>20 questions</option><option value="30">30 questions (full subject bank)</option></select>
@@ -546,18 +577,19 @@ function jambPractice(){
  <h3>Know the official UTME structure</h3>
  <div class="stats"><div><b>180</b>questions</div><div><b>2 hrs</b>duration</div><div><b>4</b>subjects</div></div>
  <p class="muted">The JAMB 2026 manual describes 60 Use of English questions and 40 questions in each of three other selected subjects. This app's current 10/20/30-question sessions are practice sessions, not a full 180-question official examination simulation. Check the current year's JAMB notice for any updates.</p>
- <h3>Official and external resources</h3>
- ${link('https://www.jamb.gov.ng/','Official JAMB website','soft')}
- ${link('https://ibass.jamb.gov.ng/','Official JAMB IBASS syllabus and subject information','soft')}
- ${link('https://studentfirst.ng/jamb/past-questions-pdf','StudentFirst JAMB past-question resources (external)','soft')}
- ${link('https://skolra.ng/jamb-past-questions','Skolra JAMB past-question resources (external)','soft')}
- ${link('https://www.surelearning.com.ng/past-questions','SureLearning past-question resources (external)','soft')}
- <h3>Other examination resources</h3>
- ${link('https://skolra.ng/waec-past-questions','Skolra WAEC resources (external)','soft')}
- ${link('https://skolra.ng/neco-past-questions','Skolra NECO resources (external)','soft')}
+ <h3>Past-question resources you can open now</h3>
+ <div class="resource-card"><b>Official JAMB information</b><p>Use JAMB's own website for current notices, registration guidance and official updates. It does not mean every third-party past-question collection is endorsed by JAMB.</p>${link('https://www.jamb.gov.ng/','Open JAMB official website','soft')} ${link('https://ibass.jamb.gov.ng/','Open official IBASS syllabus','soft')}</div>
+ <div class="resource-card"><b>Stepwise — JAMB, WAEC and NECO practice papers</b><p>External study resource. Stepwise says the historical questions belong to the examination bodies and expressly prohibits republishing its question content in another app without written permission. Open it on its own website.</p>${link('https://stepwise.ng/','Open Stepwise past papers','soft')} ${link('https://stepwise.ng/about/','Read Stepwise content and reuse terms','soft')}</div>
+ <div class="resource-card"><b>Myschool CBT resources</b><p>Independent provider advertising a large question collection and CBT practice. Check the provider's current access, price and terms before purchasing.</p>${link('https://myschool.ng/latest-jamb-cbt-practice-mobile-app-free-download','Myschool JAMB CBT information','soft')} ${link('https://play.google.com/store/apps/details?id=com.myschool.cbt','Myschool app on Google Play','soft')}</div>
+ <div class="resource-card"><b>StudentFirst and Skolra</b><p>Independent external resources. Their content remains on their own platforms; availability and reuse permission must be confirmed with each provider.</p>${link('https://studentfirst.ng/jamb/past-questions-pdf','StudentFirst JAMB resources','soft')} ${link('https://skolra.ng/jamb-past-questions','Skolra JAMB resources','soft')}</div>
+ <div class="resource-card"><b>SureLearning</b><p>Independent past-question resource provider. Check its current content and terms before use.</p>${link('https://www.surelearning.com.ng/past-questions','Open SureLearning resources','soft')}</div>
+ <h3>WAEC and NECO resources</h3>
+ ${link('https://skolra.ng/waec-past-questions','Skolra WAEC resources','soft')}
+ ${link('https://skolra.ng/neco-past-questions','Skolra NECO resources','soft')}
  ${link('https://www.waecnigeria.org/','Official WAEC website','soft')}
  ${link('https://neco.gov.ng/','Official NECO website','soft')}
- <p class="footnote">External links are provided for convenience. ATM Digital Solutions does not claim ownership of third-party materials. Availability and reuse permissions are controlled by their publishers.</p>
+ <div class="notice"><b>Beware of fake question claims.</b> JAMB has warned about fraudulent “digital questions” advertised as covering past UTME years. Do not trust anyone promising leaked or guaranteed live examination questions. Verify sources and avoid materials carrying JAMB branding that JAMB has not authorised.</div>
+ <p class="footnote">These links open third-party websites; ATM does not host, own or endorse their content. We are preparing a licensed in-app archive. A provider's public website or paid personal-use access does not automatically give ATM permission to copy its questions into this app.</p>
  <button class="soft wide" data-go="archive">Open year-by-year past-question request page</button>`,'home');
  const sel=document.getElementById('jambSubject'),count=document.getElementById('jambCount'),num=document.getElementById('jambQuestionCount');
  const update=()=>{const s=sel.value;count.textContent=`${BANK[s]?.length||0} original ATM questions available for ${s}. You can select up to ${Math.min(30,BANK[s]?.length||0)} for this session.`};
@@ -565,15 +597,21 @@ function jambPractice(){
 }
 
 function archive(){
- view(`${head('Past-question archive','home')}<div class="vault"><span class="pill">HISTORICAL QUESTION LIBRARY</span><strong>JAMB • WAEC • NECO</strong><span>Find papers by exam, year and subject as verified collections become available.</span></div>
+ view(`${head('Past-question archive','home')}<div class="vault"><span class="pill">PAST QUESTION LIBRARY</span><strong>Find genuine examination practice materials.</strong><span>Choose the examination, year and subject. Licensed papers will appear here when the source and reuse permission have been checked.</span></div>
  <label for="archiveExam">Examination</label><select id="archiveExam"><option>JAMB UTME</option><option>WAEC WASSCE</option><option>NECO SSCE</option><option>NABTEB</option></select>
  <label for="archiveYear">Year</label><select id="archiveYear">${Array.from({length:49},(_,i)=>2026-i).map(y=>`<option value="${y}">${y}</option>`).join('')}</select>
  <label for="archiveSubject">Subject</label><select id="archiveSubject">${SUBS.map(x=>`<option>${x}</option>`).join('')}</select>
- <div class="notice"><b>Archive status: Not yet populated.</b><br>No verified past-paper files have been licensed or supplied for this year and subject. We will not invent questions or present practice questions as genuine past papers.</div>
+ <div class="notice"><b>In-app historical archive: awaiting permission.</b><br>V13 does not falsely label original ATM questions as past papers. No third-party question collection has been copied into the app without written republication permission. We are providing direct links to independent study providers while seeking permission for an in-app archive.</div>
  <button class="main" data-act="requestPaper">Request this paper</button>
- <h3>Start practising now</h3><p class="muted">Use original ATM Practice Questions while authorised historical papers are being verified.</p><button class="main wide" data-go="jambPractice">Open dedicated JAMB practice page</button><button class="soft wide" data-go="practice">Browse all subject practice questions</button>
- <h3>Official exam information</h3>${link('https://www.jamb.gov.ng/','JAMB official website','soft')}
- <p class="footnote">Historical availability differs by examination, subject and year. Each paper will show its source, permission status and verification before publication.</p>`,'home')
+ <h3>Open external JAMB resources</h3>
+ ${link('https://www.jamb.gov.ng/','Official JAMB website','soft')}
+ ${link('https://ibass.jamb.gov.ng/','Official JAMB IBASS','soft')}
+ ${link('https://stepwise.ng/','Stepwise past-paper study site','soft')}
+ ${link('https://myschool.ng/latest-jamb-cbt-practice-mobile-app-free-download','Myschool JAMB CBT resources','soft')}
+ ${link('https://studentfirst.ng/jamb/past-questions-pdf','StudentFirst JAMB resources','soft')}
+ ${link('https://skolra.ng/jamb-past-questions','Skolra JAMB resources','soft')}
+ <h3>Practise in ATM Master</h3><p class="muted">Use the 480 original ATM Practice Questions while authorised historical papers are being reviewed.</p><button class="main wide" data-go="jambPractice">Open ATM JAMB practice</button><button class="soft wide" data-go="practice">Browse all subject practice questions</button>
+ <p class="footnote">ATM is independent and is not affiliated with JAMB, WAEC, NECO or NABTEB. External links are provided for convenience. Each publisher controls its own content and terms.</p>`,'home')
 }
 
 function studyplan(){
@@ -594,6 +632,14 @@ function studyplan(){
  <div class="notice"><b>Study tip:</b> Take short breaks. Focus on understanding your mistakes instead of memorising answers. If you miss a day, continue with the next study day.</div>
  <button class="soft wide" data-go="progress">View my learning progress</button>`,'home')
 }
+function installGuide(){
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ const android=/android/i.test(navigator.userAgent);
+ const installed=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+ const how=installed?'<b>ATM Master is already installed on this device.</b> Open it from your home screen.':ios?'<b>On iPhone or iPad:</b><ol><li>Open this website in Safari.</li><li>Tap the Share icon.</li><li>Choose “Add to Home Screen”.</li><li>Tap Add.</li></ol>':android?'<b>On Android:</b><ol><li>Open this website in Chrome.</li><li>Tap the browser menu (⋮).</li><li>Choose “Install app” or “Add to Home screen”.</li><li>Confirm the installation.</li></ol>': '<b>On a supported browser:</b> use the Install icon in the address bar or open the browser menu and choose Install app / Add to Home Screen.';
+ view(`${head('Install ATM Master','more')}<div class="vault"><span class="pill">APP INSTALLATION</span><strong>Keep ATM Master close at hand.</strong><span>Install the website as an app shortcut on a supported device.</span></div><div class="resource-card">${how}</div><div class="notice">Installation availability depends on the browser and device. iPhone/iPad users generally install from Safari's Share menu. Android Chrome may show an in-app install prompt when the browser confirms the site is installable.</div><button class="main wide" data-act="installNow">Install ATM Master</button><button class="soft wide" data-go="home">Back to home</button>`,'more');
+}
+
 function more(){
  view(`<h1>More</h1><button class="row" data-go="jambPractice"><strong>JAMB UTME Practice</strong><span>Subject practice and resources ›</span></button><button class="row" data-go="archive"><strong>Past-question archive</strong><span>JAMB • WAEC • NECO ›</span></button><button class="row" data-go="library"><strong>JAMB Books &amp; Reading Library</strong><span>16 subjects ›</span></button>
  <button class="row" data-go="cbtguide"><strong>How to Use a Computer for CBT</strong><span>Beginner guide and practice centre ›</span></button>
@@ -601,6 +647,7 @@ function more(){
  <button class="row" data-go="studyplan"><strong>My 7-day study planner</strong><span>Daily goals and revision checklist ›</span></button>
  <button class="row" data-act="calc"><strong>Calculator</strong><span>›</span></button>
  <button class="row" data-go="pro"><strong>ATM Master Pro</strong><span>${S.pro?'Active':'₦1,500/month ›'}</span></button>
+ <button class="row" data-go="install"><strong>Install ATM Master</strong><span>Add to your phone home screen ›</span></button>
  <button class="row" data-act="theme"><strong>Light or dark mode</strong><span>Switch</span></button>
  <a class="row" target="_blank" rel="noopener" href="${wa('Feedback for ATM Master: ')}"><strong>Send feedback</strong><span>Report a bug or share an idea ›</span></a>
  <a class="row" target="_blank" rel="noopener" href="${share('Practise JAMB and SSCE on ATM JAMB/SSCE Master: '+location.href)}"><strong>Share app</strong><span>WhatsApp ›</span></a>
@@ -675,7 +722,7 @@ function about(){view(`${head('About','more')}<div class="brand"><img src="./atm
  <h3>GitHub topics</h3><p class="muted">Project discovery tags:</p><div class="chips">${['jamb','ssce','utme','waec','neco','nigeria','cbt','exam-preparation','education','e-learning','javascript','html5','pwa','offline-learning','atm-digital-solutions'].map(x=>`<span class="chip">${x}</span>`).join('')}</div>
  <p class="muted">Independent practice app. Not affiliated with or endorsed by JAMB, WAEC, NECO or NABTEB. Questions are original practice questions, not official past papers.</p>`,'more')}
 function privacy(){view(`${head('Privacy policy','more')}<p>ATM JAMB/SSCE Master stores your name, subjects, scores and settings on your own phone, in your browser storage.</p><p>This version does not create online student accounts or upload your study records to a server. It does not currently display advertisements. If online accounts, payments or analytics are introduced later, this policy must be updated first.</p><p>When you tap WhatsApp links, the message you send goes to WhatsApp and to us, only if you choose to send it.</p><p>Clearing your browser data removes your progress from this phone.</p><p>Questions? Message 08133515448.</p>`,'more')}
-const ROUTE={home,practice,progress,more,setup,mock,friends,library,notes,pro,about,privacy,archive,cbtguide,studyplan,jambPractice};
+const ROUTE={home,practice,progress,more,setup,mock,friends,library,notes,pro,about,privacy,archive,cbtguide,studyplan,jambPractice,install:installGuide};
 
 let SIM={step:0,score:0};
 const SIM_TASKS=[
@@ -749,7 +796,7 @@ document.addEventListener('click',e=>{
  if(a==='hallSubmitAsk')return hallSubmitAsk();
  if(a==='hallSubmitConfirm')return hallSubmitConfirm();
  if(a==='simNext'){SIM.step++;return simulator()}
- if(a==='seen'){S.seen=1;save();$('#ask').hidden=true}
+ if(a==='seen'){S.seen=1;save();$('#ask').hidden=true;setTimeout(()=>showInstallPopup(false),2500)}
  if(a==='done')done();
  if(a==='resume')return restoreSession()
  if(a==='daily')start('Daily challenge',mix(S.subs.flatMap(all)).slice(0,10));
@@ -758,7 +805,8 @@ document.addEventListener('click',e=>{
  if(a==='mockgo'){if(!S.pro&&S.cbt.d===day()&&S.cbt.n>=1)return pro();S.cbt={d:day(),n:(S.cbt.d===day()?S.cbt.n:0)+1};save();const qs=S.subs.flatMap(s=>mix(all(s)));start('Timed CBT',qs,qs.length*40)}
  if(a==='readdone'){const [s,i]=d.k.split('|'),n=NOTES[s][+i];S.read[s+'|'+n.t]=1;save();start(s+': '+n.t,mix(all(s).filter(x=>n.topics.includes(x.t))),0,{sub:s,topic:''})}
  if(a==='exportData'){const blob=new Blob([JSON.stringify({...S,backupVersion:3,backupDate:new Date().toISOString()},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='atm-master-progress-backup.json';link.click();URL.revokeObjectURL(url);return}
- if(a==='premiumWaitlist'){return location.href=wa('Hello ATM Digital Solutions, please add me to the ATM Premium launch list. My learner ID is '+S.uid+'. I understand Paystack checkout is not live yet.')}
+ if(a==='installDismiss'){hideInstallPopup(true);return}
+ if(a==='installNow'){return triggerInstall()}
  if(a==='premiumWaitlist'){return location.href=wa('Hello ATM Digital Solutions, please add me to the ATM Premium launch list. My learner ID is '+S.uid+'. I understand Paystack checkout is not live yet.')}
  if(a==='requestPaper'){const ex=$('#archiveExam').value,yr=$('#archiveYear').value,su=$('#archiveSubject').value;return location.href=wa('Hello ATM team, please notify me when an authorised '+ex+' past paper for '+su+' ('+yr+') is available. My learner ID: '+S.uid)}
  if(a==='prev'){T.i--;saveSession();quiz()}
@@ -785,6 +833,13 @@ document.addEventListener('keydown',e=>{
  if(k==='y'&&HALL.awaitConfirm){e.preventDefault();hallSubmitConfirm();return}
 });
 
+let deferredInstallPrompt=null;
+function installedAsApp(){return (window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}
+function hideInstallPopup(snooze){const box=document.getElementById('installPopup');if(box)box.hidden=true;if(snooze){try{localStorage.setItem('atm-install-snooze-until',String(Date.now()+30*24*60*60*1000))}catch(e){}}}
+function showInstallPopup(force){if(installedAsApp())return;let until=0;try{until=Number(localStorage.getItem('atm-install-snooze-until')||0)}catch(e){}if(!force&&until>Date.now())return;const box=document.getElementById('installPopup');if(!box)return;const steps=document.getElementById('installSteps'),btn=document.getElementById('installNow');if(deferredInstallPrompt){steps.textContent='Your browser supports direct installation. Tap Install app, then confirm the browser prompt.';btn.textContent='Install app'}else if(/iphone|ipad|ipod/i.test(navigator.userAgent)){steps.innerHTML='<b>iPhone/iPad:</b> open this site in Safari, tap Share, choose Add to Home Screen, then tap Add.';btn.textContent='Show install steps'}else{steps.innerHTML='<b>Android:</b> open the browser menu (⋮) and choose Install app or Add to Home screen. If Chrome offers an Install app prompt, use it.';btn.textContent='Show install steps'}box.hidden=false}
+async function triggerInstall(){if(deferredInstallPrompt){const promptEvent=deferredInstallPrompt;deferredInstallPrompt=null;try{await promptEvent.prompt();const choice=await promptEvent.userChoice;if(choice&&choice.outcome==='accepted')hideInstallPopup(true);else hideInstallPopup(false)}catch(e){installGuide()}return}hideInstallPopup(false);installGuide()}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e;const btn=document.getElementById('installNow'),steps=document.getElementById('installSteps');if(btn)btn.textContent='Install app';if(steps)steps.textContent='Your browser supports direct installation. Tap Install app, then confirm the browser prompt.'});
+window.addEventListener('appinstalled',()=>{deferredInstallPrompt=null;hideInstallPopup(true)});
 theme();if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});!S.onb?onb():S.name&&S.subs.length?home():setup();
 </script>
 </body></html>

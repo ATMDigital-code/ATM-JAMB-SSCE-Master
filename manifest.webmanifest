@@ -1,7 +1,7 @@
 {
   "name": "ATM JAMB & SSCE MASTER",
   "short_name": "ATM Master",
-  "description": "Nigerian JAMB and SSCE exam preparation platform",
+  "description": "Nigerian JAMB and SSCE exam preparation platform with CBT practice, study notes and offline learning.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

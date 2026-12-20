@@ -1,9 +1,43 @@
-PRODUCTION PAYSTACK BACKEND REQUIREMENTS
-1. Deploy a server-side API and database.
-2. Store PAYSTACK_SECRET_KEY only in server environment secrets.
-3. Server creates transaction initialisation requests for NGN 150000 (₦1,500) monthly, tied to authenticated user and a unique reference.
-4. Verify transaction reference server-side with Paystack before granting entitlements.
-5. Verify webhook signature using raw request body and secret key; make webhook processing idempotent.
-6. Persist subscription start/end/status and revoke expired entitlements.
-7. Never trust client redirect, localStorage, or client-supplied payment status.
-8. Add privacy policy, account deletion and data export flows before launch.
+ATM MASTER — PAYSTACK IMPLEMENTATION PLAN (V13)
+
+PRICE
+- Planned Premium price: NGN 1,500 per month.
+- Amount in kobo: 150000.
+
+TWO PAYMENT MODELS
+A. Automatic recurring subscription
+- Create a NGN 1,500 monthly plan in Paystack Dashboard or API.
+- Paystack's current subscription documentation says recurring subscriptions in Nigeria support Card and Direct Debit.
+- Initialize a transaction with the plan code from the backend.
+- Process subscription creation, successful charge, failed invoice, disable and cancellation events.
+- Clearly disclose recurring billing and provide a cancellation route.
+
+B. One-time 30-day Premium pass
+- Initialize a one-time NGN 1,500 transaction from the backend.
+- The customer is not automatically rebilled.
+- On verified success, store an entitlement expiry 30 days after the approved activation date.
+- Paystack payment channels vary by account and transaction configuration; expose only channels enabled for ATM's merchant account.
+
+SECURITY REQUIREMENTS FOR BOTH MODELS
+- Static GitHub Pages cannot securely hold a Paystack secret key or verify payments.
+- Deploy an HTTPS backend and database.
+- Keep PAYSTACK_SECRET_KEY in server environment variables only.
+- Backend initializes the transaction using the authenticated account and fixed server-side amount.
+- Verify transaction reference with Paystack server-to-server; require success, NGN currency and exactly 150000 kobo for the monthly one-time payment.
+- Verify webhook signature using the raw request body and secret key. Make event processing idempotent.
+- Never unlock Premium from a URL query string, client callback, localStorage flag or screenshot/receipt supplied by a user.
+- Store customer, transaction reference, plan/subscription code, status, start and expiry/next billing dates.
+- Provide payment receipts, cancellation/refund information, privacy notice, support process and account deletion/export.
+- Test all cases with Paystack test keys before switching to live keys.
+
+GO-LIVE BLOCKERS
+- ATM's Paystack merchant account and business verification must be completed by the owner.
+- A backend host and database must be selected and deployed.
+- Backend URLs, public site origin, webhook URL, plan code and test results must be configured.
+- Do not send secret keys in chat and never commit them to GitHub.
+
+OFFICIAL REFERENCES
+https://paystack.com/docs/payments/subscriptions/
+https://paystack.com/docs/payments/accept-payments/
+https://paystack.com/docs/payments/verify-payments/
+https://paystack.com/docs/payments/webhooks/

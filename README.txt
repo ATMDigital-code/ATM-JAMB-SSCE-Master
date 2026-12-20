@@ -1,4 +1,4 @@
-ATM JAMB & SSCE MASTER V12
+ATM JAMB & SSCE MASTER V13
 
 A Nigerian JAMB and SSCE Examination Preparation Platform
 ATM Digital Solutions & Services
@@ -41,3 +41,19 @@ UPLOAD
 5. Commit the changes and wait for GitHub Pages to rebuild.
 
 Do not upload the outer folder as a nested folder if the repository serves index.html from its root.
+
+
+V13 IMPROVEMENTS
+- Past-question archive and resource links improved. Third-party papers are not copied into the app without written republication permission.
+- Added an app-install pop-up with direct browser installation where supported and Android/iOS manual instructions as a fallback.
+- Improved Premium payment information, distinguishing automatic recurring subscriptions from a one-time 30-day pass.
+- Paystack checkout remains NOT live until a secure backend and database are deployed and tested.
+
+PAST QUESTIONS
+The 480 built-in questions remain original ATM Practice Questions. V13 links to external JAMB and independent resources. A public page or personal-use purchase does not grant ATM permission to republish a question collection inside this app.
+
+INSTALLATION
+The install prompt is browser-dependent. On iPhone/iPad use Safari > Share > Add to Home Screen. On Android Chrome use the Install app prompt or browser menu > Install app/Add to Home screen.
+
+PAYMENTS
+See PAYSTACK-V13-IMPLEMENTATION-PLAN.txt and PAST-QUESTION-LICENSING-NOTES.txt. Never put Paystack secret keys in the static app or GitHub.

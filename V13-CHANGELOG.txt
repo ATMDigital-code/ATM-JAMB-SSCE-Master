@@ -1,0 +1,31 @@
+ATM JAMB & SSCE MASTER — V13
+PAST-QUESTION RESOURCE LIBRARY, APP INSTALL PROMPT AND PAYMENT PREPARATION
+
+PAST QUESTIONS
+- Improved the Past-question archive and JAMB Practice resource library.
+- Added links to JAMB and IBASS official information and independent external study resources (Stepwise, Myschool, StudentFirst, Skolra and SureLearning).
+- Added clear guidance that third-party question collections are not copied into ATM without written republication permission.
+- Added a warning about fake or misleading “digital questions” claims, based on JAMB's published policy presentation.
+- The 480 existing ATM Practice Questions remain original ATM material and are not relabelled as official past questions.
+
+INSTALL APP
+- Added a delayed, dismissible in-app installation prompt.
+- Uses the browser beforeinstallprompt event when supported.
+- Provides Android and iOS manual installation steps when a direct prompt is unavailable.
+- Adds Install ATM Master entry points on Home and More.
+- Prompt dismissal is remembered for 30 days; installed apps are not prompted.
+
+PAYMENT PREPARATION
+- Improved Premium page with clear payment status and two planned models: automatic monthly recurring subscription, or one-time 30-day pass with manual renewal.
+- Explained that Paystack recurring subscriptions in Nigeria support Card and Direct Debit; one-time channels depend on merchant account configuration.
+- Reiterated that payment checkout is NOT live in this GitHub Pages package.
+- No secret keys, fake checkout, or client-side Premium activation have been added.
+- Updated payment backend requirements and go-live checklist.
+
+PRESERVED
+- All 480 original ATM Practice Questions (30 per each of 16 subjects).
+- Existing CBT, study notes, study planner, computer training, books library, progress, bookmarks, PWA icons and offline support.
+
+IMPORTANT
+- A public or paid third-party past-question site does not grant ATM the right to republish its content inside this app. Obtain written permission or a licence first.
+- Paystack must be connected to a secure backend with server-side transaction initialization and verification, signed webhooks, a database, and authenticated accounts before real money is accepted.
