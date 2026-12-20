@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b2259"><meta name="description" content="ATM JAMB & SSCE Master — Nigerian JAMB UTME and SSCE CBT exam preparation, original practice questions, study notes and offline learning."><meta name="keywords" content="jamb, ssce, utme, waec, neco, nigeria, cbt, exam-preparation, education, e-learning, javascript, html5, pwa, offline-learning, atm-digital-solutions"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./favicon-32.png" type="image/png"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><title>ATM JAMB &amp; SSCE MASTER V11</title></head><body>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b2259"><meta name="description" content="ATM JAMB & SSCE Master — Nigerian JAMB UTME and SSCE CBT exam preparation, original practice questions, study notes and offline learning."><meta name="keywords" content="jamb, ssce, utme, waec, neco, nigeria, cbt, exam-preparation, education, e-learning, javascript, html5, pwa, offline-learning, atm-digital-solutions"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./favicon-32.png" type="image/png"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><title>ATM JAMB &amp; SSCE MASTER V12</title></head><body>
 <style>/* phone-first study desk: one column, navy ATM identity, red action, yellow streak */
 :root{--bg:#f4f6fb;--card:#fff;--ink:#0d1b3d;--muted:#556080;--line:#d9deec;--navy:#0b2259;--red:#c8102e;--sun:#ffc928;--good:#0f7a43;--bad:#c8102e}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#081026;--card:#111c3b;--ink:#eef1fb;--muted:#a3adca;--line:#26345c;--navy:#1b3a86;--good:#4fd08a;--bad:#ff7b8c;color-scheme:dark}}
@@ -45,6 +45,18 @@ a.row{color:inherit;text-decoration:none}.linkbtn{display:block;text-align:cente
 .rtools{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}.rtools button{padding:6px 12px;border-radius:99px;font-size:.85rem}.rtools .on{background:var(--navy);color:#fff}
 .rd{border-radius:12px;padding:16px;line-height:1.7;margin-bottom:12px;border:1px solid var(--line)}.rd.light{background:#fff;color:#111}.rd.sepia{background:#f3e7cf;color:#3b2f1d}.rd.dark{background:#0b0f1a;color:#dfe6f5}
 a.main.linkbtn{background:var(--red);color:#fff;font-weight:700}
+
+.video-frame{position:relative;width:100%;aspect-ratio:16/9;background:#081026;border-radius:14px;overflow:hidden;margin:10px 0}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.step-card{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:13px;margin:9px 0}
+.step-no{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;margin-right:8px}
+.hall-screen{border:2px solid var(--navy);border-radius:14px;overflow:hidden;background:#f7f9ff;color:#10234a;margin:12px 0}
+.hall-top{display:flex;justify-content:space-between;gap:8px;align-items:center;background:#173d78;color:#fff;padding:10px;font-size:.8rem}
+.hall-body{padding:12px}.hall-opt{width:100%;display:flex;gap:10px;text-align:left;margin:7px 0;background:#fff;color:#10234a;border:1px solid #bac8df}.hall-opt.sel{border:2px solid #173d78;background:#e7efff}
+.hall-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0}.hall-grid button{padding:7px 2px;border-radius:7px;font-size:.78rem;background:#fff;color:#10234a;border:1px solid #aab8ce}.hall-grid button.did{background:#d8f4e4;border-color:#18844e}.hall-grid button.now{outline:2px solid #e3aa00}
+.hall-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hall-actions button{margin:0}.keycap{display:inline-grid;place-items:center;min-width:30px;padding:4px 7px;margin:2px;border:1px solid var(--line);border-bottom-width:3px;border-radius:7px;background:var(--card);font-weight:800}
+.readiness{display:flex;gap:9px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}.readiness input{width:20px;height:20px;flex:0 0 20px;margin:2px 0}
+
 </style>
 <main id="app"></main>
 <nav id="nav" hidden><button data-go="home">Home</button><button data-go="practice">Practice</button><button data-go="progress">Progress</button><button data-go="more">More</button></nav>
@@ -248,6 +260,57 @@ const NOTES={
 {t:'Hardware and memory',topics:['Hardware','Memory','Input/output'],body:['The CPU processes instructions.','RAM is temporary and loses its content when power is off. ROM keeps its content.','Keyboards and mice are input devices. Monitors and printers are output devices.']},
 {t:'Number bases',topics:['Number bases','Data units'],body:['Binary place values are 8, 4, 2, 1. So 1010 = 8 + 2 = 10.','One byte is 8 bits.']},
 {t:'Networks and security',topics:['Networking','Security','Internet'],body:['A LAN covers a small area such as a school. A WAN covers a wide area.','Malware is software meant to cause harm. Keep antivirus updated and use strong passwords.']}]
+,"Government":[
+{t:'Constitution and rule of law',topics:['Constitution','Rule of law','Constitutional government'],body:['A constitution sets out the structure, powers and limits of government and may also protect citizens’ rights.','The rule of law means that public authorities and citizens are subject to the law. Laws should be applied fairly and consistently.','Constitutional government is limited by the constitution; leaders cannot lawfully exercise unlimited power.']},
+{t:'Legislature and arms of government',topics:['Legislature','Arms of government'],body:['The legislature makes laws, approves public spending and performs oversight functions.','The executive implements laws and public policies. The judiciary interprets laws and resolves disputes.','Separation of powers and checks and balances help prevent excessive concentration of authority.']},
+{t:'Federalism and democracy',topics:['Federalism','Democracy','Elections'],body:['Federalism divides constitutionally assigned powers between a central government and constituent units.','Democracy involves popular participation, periodic elections, political rights and accountability.','Free and fair elections require credible procedures, informed voters and protection from intimidation.']}
+],
+"Economics":[
+{t:'Demand and supply',topics:['Demand','Supply'],body:['The law of demand states that, other things being equal, quantity demanded usually falls when price rises.','The law of supply states that, other things being equal, quantity supplied usually rises when price rises.','Market equilibrium occurs where quantity demanded equals quantity supplied. A change in non-price factors shifts a curve.']},
+{t:'Production and factors of production',topics:['Production','Factors of production'],body:['The main factors of production are land, labour, capital and entrepreneurship.','Their traditional rewards are rent, wages, interest and profit respectively.','Specialisation can raise productivity, but excessive dependence on one activity may create risks.']},
+{t:'Inflation, money and banking',topics:['Inflation','Banking','Money and banking'],body:['Inflation is a sustained increase in the general price level; it reduces the purchasing power of money.','Money serves as a medium of exchange, a store of value, a unit of account and a standard of deferred payment.','Commercial banks accept deposits and provide loans and payment services, subject to regulation and monetary policy.']}
+],
+"Commerce":[
+{t:'Trade and trade documents',topics:['Trade','Trade documents'],body:['Trade is the exchange of goods and services. Home trade occurs within a country; foreign trade takes place across national borders.','An invoice lists goods supplied and the amount due. A receipt acknowledges payment. A quotation states a proposed price.','A bill of lading is an important shipping document acknowledging goods received for carriage by sea.']},
+{t:'Distribution, transport and warehousing',topics:['Channels of distribution','Transport','Warehousing'],body:['A channel of distribution is the route a product follows from producer to final consumer. Intermediaries may include wholesalers and retailers.','Transport creates place utility by moving goods to where buyers need them. Choice of mode depends on cost, speed, distance and type of goods.','Warehousing stores goods until they are needed and can help balance seasonal supply and demand.']},
+{t:'Marketing and advertising',topics:['Advertising','Marketing','E-commerce'],body:['Marketing identifies customer needs and develops products, prices, promotion and distribution to satisfy them.','Advertising communicates product information and may persuade or remind potential customers. Claims should be truthful.','E-commerce uses electronic networks to conduct buying and selling. Safe practice includes secure payment channels and protecting customer data.']}
+],
+"Christian Religious Studies":[
+{t:'Old Testament and Exodus',topics:['Old Testament','Exodus','Biblical history'],body:['The Old Testament contains accounts of creation, the patriarchs, Israel’s history, laws, poetry and prophetic messages.','The Exodus describes the Israelites’ departure from Egypt under Moses and their journey towards the Promised Land.','When answering biblical-history questions, identify the people, events, setting and lesson in the passage.']},
+{t:'The life and teaching of Jesus',topics:['Life of Jesus','Gospels','New Testament','Christian teaching'],body:['The four Gospels are Matthew, Mark, Luke and John. They present accounts of Jesus’ life, ministry, death and resurrection.','Jesus taught through parables, direct instruction and actions such as healing and welcoming marginalised people.','Questions on the teachings of Jesus often test the moral or spiritual lesson of a passage, not only its story details.']},
+{t:'The early church and Paul',topics:['Early church','Paul','Acts of the Apostles'],body:['The Acts of the Apostles describes the growth of the early Christian community and the spread of the message beyond Jerusalem.','Paul’s missionary journeys helped establish Christian communities in different parts of the Roman world.','The early church accounts emphasise fellowship, prayer, service, courage and the work of the Holy Spirit.']}
+],
+"Literature in English":[
+{t:'Drama and prose',topics:['Drama','Prose'],body:['Drama is written for performance. Study plot, character, setting, conflict, dialogue and stage directions.','Prose fiction is written in ordinary sentence form. Its elements include narrator, plot, setting, character and theme.','Distinguish the author from the narrator or dramatic speaker; they are not automatically the same.']},
+{t:'Poetry and poetic form',topics:['Poetry'],body:['A poem may use stanza, line, rhythm, metre, rhyme and sound patterns to shape meaning.','The speaker is the voice heard in a poem; do not assume the speaker is the poet.','Read the whole poem before interpreting a line. Context helps reveal tone, mood and theme.']},
+{t:'Literary devices and criticism',topics:['Literary terms','Figures of speech','Literary devices','Literary criticism'],body:['A simile compares using “like” or “as”; a metaphor makes a direct comparison; personification gives human qualities to non-human things.','Alliteration repeats initial consonant sounds; irony involves a contrast between appearance and reality or expectation and outcome.','When analysing a text, support an interpretation with evidence from the words, actions or structure.']}
+],
+"Geography":[
+{t:'Map reading and scale',topics:['Map reading','Map scale'],body:['A map scale shows the relationship between distance on a map and distance on the ground. Convert units before calculating.','Contour lines join points of equal height. Close contours indicate a steep slope; widely spaced contours indicate a gentle slope.','Latitude measures angular distance north or south of the Equator; longitude measures east or west of the Greenwich meridian.']},
+{t:'Weather and climate',topics:['Climate','Weather','Weather and climate'],body:['Weather describes short-term atmospheric conditions; climate describes long-term patterns, commonly assessed over many years.','Temperature, rainfall, humidity, wind and atmospheric pressure are important elements of weather and climate.','Latitude, altitude, distance from the sea, ocean currents and prevailing winds influence climate.']},
+{t:'Population, rocks and earth processes',topics:['Population','Rocks','Earth structure','Earth processes','Population geography'],body:['Population distribution describes where people live; population density is the number of people per unit area.','Igneous rocks form from cooled molten material, sedimentary rocks from deposited material, and metamorphic rocks from changed pre-existing rocks.','Weathering breaks rock down in place; erosion removes and transports material. Deposition occurs when transported material is laid down.']}
+],
+"Agricultural Science":[
+{t:'Soil science and fertility',topics:['Soil science','Soil fertility'],body:['Soil texture depends on the relative proportions of sand, silt and clay; soil structure describes how particles are arranged.','Soil fertility is the ability of soil to supply nutrients needed for plant growth. Organic matter can improve soil structure and nutrient availability.','Erosion removes topsoil. Cover crops, contour farming and appropriate vegetation can help reduce soil loss.']},
+{t:'Crop production and protection',topics:['Crop production','Crop protection'],body:['Good crop production involves selecting suitable varieties, preparing land, planting at the right time and managing water and nutrients.','Weeds compete with crops for light, water, space and nutrients. Pests and diseases can reduce yield and quality.','Integrated pest management combines suitable cultural, biological and carefully selected chemical methods.']},
+{t:'Animal husbandry and nutrition',topics:['Animal husbandry','Animal nutrition','Animal health','Animal production'],body:['Animal husbandry involves breeding, feeding, housing and caring for farm animals.','A balanced ration supplies energy, protein, minerals, vitamins and water in appropriate amounts for the animal’s needs.','Good hygiene, vaccination where recommended, proper housing and early veterinary attention help prevent disease.']}
+],
+"History":[
+{t:'Pre-colonial Nigerian and West African states',topics:['Nigerian history','Pre-colonial states','West African history'],body:['Pre-colonial societies in the region developed varied political systems, trade networks, crafts, scholarship and religious traditions.','Examples of historical states and societies include the Hausa city-states, Kanem-Borno, Oyo, Benin and Sokoto Caliphate.','Compare states by their leadership, economy, social organisation, military structure and relations with neighbours.']},
+{t:'Colonialism, nationalism and independence',topics:['Nationalism','Independence','Colonialism','Colonial history'],body:['Colonial rule changed political authority, economic systems and social institutions in African territories.','Nationalist movements used newspapers, associations, political parties, labour activity and constitutional campaigns to demand self-government.','Nigeria became independent on 1 October 1960. Explain the process through key people, organisations and constitutional developments.']},
+{t:'Historical methods and sources',topics:['World history','Ancient civilisations','International history','Historical sources','Historical methods'],body:['Primary sources come from the period being studied; secondary sources interpret or analyse evidence later.','Historians assess a source’s origin, purpose, audience, context, reliability and possible bias.','A strong historical explanation uses evidence, chronology, cause and consequence rather than unsupported claims.']}
+],
+"Financial Accounting":[
+{t:'Accounting equation and double entry',topics:['Accounting equation','Double entry','Accounting concepts'],body:['The accounting equation is Assets = Capital + Liabilities. Every transaction affects at least two accounts.','In double entry, each transaction has equal debit and credit entries. Identify which accounts increase or decrease before posting.','Business transactions should be recorded consistently and supported by appropriate source documents.']},
+{t:'Books of account, ledgers and trial balance',topics:['Books of account','Ledger accounts','Trial balance'],body:['Books of original entry record transactions before they are posted to ledger accounts.','A ledger classifies transactions under individual account headings. Balances are extracted to prepare a trial balance.','A trial balance checks the arithmetical equality of debit and credit balances, but it does not reveal every type of accounting error.']},
+{t:'Depreciation and final accounts',topics:['Depreciation','Final accounts','Bank reconciliation','Errors'],body:['Depreciation allocates the depreciable amount of a non-current asset over its useful life. Straight-line depreciation gives an equal charge each year.','A trading account helps determine gross profit; the profit and loss account determines net profit after relevant expenses and income.','A bank reconciliation explains differences between the cash book and bank statement, such as unpresented cheques and uncredited deposits.']}
+],
+"Islamic Religious Studies":[
+{t:'Qur’an and Hadith studies',topics:['Qur’an','Hadith','Qur’an studies','Hadith studies'],body:['The Qur’an is the revealed scripture of Islam. Study the context, message and lessons of passages prescribed in the current syllabus.','Hadith reports sayings, actions and approvals of Prophet Muhammad (peace be upon him). Hadith scholarship examines the chain and text of a report.','Sahih means authentic or sound; other classifications include hasan and da‘if. Follow the terminology used in your prescribed syllabus.']},
+{t:'Pillars of Islam and worship',topics:['Pillars of Islam','Zakah','Fasting','Hajj','Worship'],body:['The five pillars are Shahadah, Salah, Zakah, Sawm and Hajj. They form central acts of faith and worship in Islam.','Zakah is an obligatory act of giving for eligible recipients when the required conditions are met. Sawm is fasting during Ramadan.','Hajj is the pilgrimage to Makkah, required once in a lifetime for Muslims who are physically and financially able.']},
+{t:'Seerah, history and Islamic ethics',topics:['Seerah','Islamic history','Islamic ethics'],body:['Seerah is the study of the life of Prophet Muhammad (peace be upon him), including the Makkan period and Hijrah to Madinah.','The Hijrah marks a major turning point in the formation of the Muslim community and the Islamic calendar.','Islamic ethics emphasise honesty, justice, patience, compassion, trustworthiness and responsibility.']}
+]
+
 };
 
 // ATM V2: additional original practice questions (not historical past papers).
@@ -275,7 +338,8 @@ const BOOKS=[{id:'market',title:'The Market Day Lesson',author:'Sample story by 
 const $=s=>document.querySelector(s),el=$('#app'),nav=$('#nav');
 const KEY='atm-master-v3',LEGACY_KEY='atm-master-v2',PHONE='2348133515448',PRICE='₦1,500',SALT='ATM-2026-MASTER';
 const SUBS=ORDER.filter(s=>BANK[s]),ENG='Use of English';
-let S={name:'',exam:'JAMB',subs:[],target:'',ans:0,right:0,days:[],hist:[],marks:[],topics:{},theme:'',onb:0,seen:0,pro:0,cbt:{d:'',n:0},miss:[],sp:[0,0],read:{},lib:{},fs:17,rm:'light',uid:'',last:null};
+let S={name:'',exam:'JAMB',subs:[],target:'',ans:0,right:0,days:[],hist:[],marks:[],topics:{},theme:'',onb:0,seen:0,pro:0,cbt:{d:'',n:0},miss:[],sp:[0,0],read:{},lib:{},fs:17,rm:'light',uid:'',last:null,hallChecklist:{}};
+S.hallChecklist=S.hallChecklist||{};
 try{const saved=localStorage.getItem(KEY)||localStorage.getItem(LEGACY_KEY)||localStorage.getItem('atm-master-v1');Object.assign(S,JSON.parse(saved)||{});if(saved&&!localStorage.getItem(KEY))localStorage.setItem(KEY,saved)}catch(e){}
 S.subs=S.subs.filter(s=>BANK[s]);
 S.planDone=S.planDone&&typeof S.planDone==='object'?S.planDone:{};S.planMinutes=Number(S.planMinutes)||60;
@@ -324,14 +388,14 @@ const filters=()=>`<input id="srch" type="search" placeholder="Search a subject"
 function home(){
  const last=S.last;
  view(`<header class="top"><div><div class="brand"><img src="./atm-app-icon-192.png" alt="ATM logo" style="width:34px;height:34px;vertical-align:middle;border-radius:9px;margin-right:7px"> ${S.exam} Master</div><h1>Hi, ${esc(S.name)}</h1>${S.target?`<p class="muted">Target ${esc(S.target)} out of 400</p>`:''}</div><div class="top-r"><div class="streak"><b>${streak()}</b>day streak</div><button class="soft sm" data-go="friends">Friends</button></div></header>
- ${last?`<button class="hero" data-act="resume"><small>Continue practice</small><strong>${esc(last.title)}</strong><span>Pick up where you stopped</span></button>`:`<button class="hero" data-go="mock"><small>Get started</small><strong>Start timed CBT</strong><span>Timer, calculator and question map</span></button>`}
- <div class="vault"><span class="pill">YOUR EXAM PREP HUB</span><strong>Prepare with confidence.</strong><span>Practise daily, understand mistakes and build exam speed.</span></div><div class="grid"><button class="tile" data-go="jambPractice"><strong>JAMB Practice</strong><span>Subject practice and resources</span></button><button class="tile" data-go="archive"><strong>Past Questions</strong><span>Year-by-year archive</span></button><button class="tile" data-go="mock"><strong>Timed CBT</strong><span>Full mock exam</span></button><button class="tile" data-go="library"><strong>Books &amp; Reading</strong><span>Subject reading suggestions</span></button><button class="tile" data-go="cbtguide"><strong>How to Use a Computer for CBT</strong><span>Beginner step-by-step guide</span></button><button class="tile" data-act="marks"><strong>Bookmarks</strong><span>${S.marks.length} saved</span></button><button class="tile" data-act="daily"><strong>Daily challenge</strong><span>10 mixed questions</span></button><button class="tile" data-go="studyplan"><strong>Study planner</strong><span>Build a 7-day revision routine</span></button></div>
+ ${last?`<button class="hero" data-act="resume"><small>Continue practice</small><strong>${esc(last.title)}</strong><span>Pick up where you stopped</span></button>`:`<button class="hero" data-go="mock"><small>Get started</small><strong>Start timed CBT practice</strong><span>Timer, calculator and question map</span></button>`}
+ <div class="vault"><span class="pill">YOUR EXAM PREP HUB</span><strong>Prepare with confidence.</strong><span>Practise daily, understand mistakes and build exam speed.</span></div><div class="grid"><button class="tile" data-go="jambPractice"><strong>JAMB Practice</strong><span>Subject practice and resources</span></button><button class="tile" data-go="archive"><strong>Past Questions</strong><span>Year-by-year archive</span></button><button class="tile" data-go="mock"><strong>Timed CBT</strong><span>Multi-subject practice session</span></button><button class="tile" data-go="library"><strong>Books &amp; Reading</strong><span>Subject reading suggestions</span></button><button class="tile" data-go="cbtguide"><strong>How to Use a Computer for CBT</strong><span>Beginner step-by-step guide</span></button><button class="tile" data-act="marks"><strong>Bookmarks</strong><span>${S.marks.length} saved</span></button><button class="tile" data-act="daily"><strong>Daily challenge</strong><span>10 mixed questions</span></button><button class="tile" data-go="studyplan"><strong>Study planner</strong><span>Build a 7-day revision routine</span></button></div>
  ${S.pro?'':`<button class="main" data-go="pro">Unlock ATM Premium</button>`}
  <button class="act violet" data-go="notes"><strong>Study syllabus notes</strong><span>Every topic, read a free sample now</span></button>
  <div class="notice"><b>Question status:</b> ATM V2 includes expanded original practice questions. Historical JAMB/WAEC/NECO papers will only be labelled as past questions when their source and publication permission are verified.</div><h3>Your subjects</h3>${filters()}<div class="brandline">ATM Digital Solutions & Services · Abdussalam Tahir Malumfashi</div>`,'home');curSrc=S.subs;listSubs();
  if(!S.seen)ask('<strong>Welcome to ATM JAMB/SSCE Master</strong><br>Practise by topic, sit timed mocks, keep your streak and track your progress. See a wrong answer? Tap Report a problem on the question.','Let us start','seen',1)}
 function practice(){
- view(`<h1>Practice</h1><button class="row" data-go="jambPractice"><strong>JAMB UTME Practice</strong><span>Choose subject and practise ›</span></button><button class="row" data-go="archive"><strong>📚 Past-question archive</strong><span>Browse years ›</span></button><p class="footnote">Current practice bank contains original learning questions, not official historical examination papers.</p><button class="act dark" data-go="mock"><strong>Start a timed CBT</strong><span>${S.subs.length} subjects, timed, real exam feel</span></button>
+ view(`<h1>Practice</h1><button class="row" data-go="jambPractice"><strong>JAMB UTME Practice</strong><span>Choose subject and practise ›</span></button><button class="row" data-go="archive"><strong>📚 Past-question archive</strong><span>Browse years ›</span></button><p class="footnote">Current practice bank contains original learning questions, not official historical examination papers.</p><button class="act dark" data-go="mock"><strong>Start timed CBT practice</strong><span>${S.subs.length} selected subjects · timed practice</span></button>
  <button class="act green" data-act="missed"><strong>Practise missed questions</strong><span>${S.miss.length} waiting for another try</span></button>
  <button class="act violet" data-go="notes"><strong>Study syllabus notes</strong><span>Read, then master each topic</span></button>
  <h3>${SUBS.length} subjects</h3>${filters()}`,'practice');curSrc=SUBS;listSubs()}
@@ -391,14 +455,14 @@ function finish(){
  <button class="main" data-go="home">Back to home</button>`)}
 function mock(){
  const n=S.subs.reduce((a,s)=>a+BANK[s].length,0),used=S.cbt.d===day()?S.cbt.n:0;
- view(`${head('Timed CBT')}<p>${S.subs.join(', ')}</p><div class="row"><strong>${n} questions</strong><span>${Math.ceil(n*40/60)} minutes</span></div>
- <p class="muted">About 40 seconds per question, the same pace as 180 questions in 2 hours. The timer cannot be paused. ${S.pro?'Pro: unlimited mocks.':'Free: 1 full mock a day ('+(used?'used today':'not used yet')+').'}</p><button class="main" data-act="mockgo">Start exam</button>`,'home')}
+ view(`${head('Timed CBT Practice')}<p>${S.subs.join(', ')}</p><div class="row"><strong>${n} questions</strong><span>${Math.ceil(n*40/60)} minutes</span></div>
+ <p class="muted">About 40 seconds per question, matching the average pace of 180 questions in 2 hours. This session uses your selected subjects and the available ATM question bank; it is not a full 180-question official UTME simulation. The timer cannot be paused. ${S.pro?'Pro: unlimited practice sessions.':'Free: 1 timed multi-subject practice session a day ('+(used?'used today':'not used yet')+').'}</p><button class="main" data-act="mockgo">Start timed practice</button>`,'home')}
 function mastered(s,n){let r=0,t=0;n.topics.forEach(x=>{const v=S.topics[s+' · '+x];if(v){r+=v[0];t+=v[1]}});return !!S.read[s+'|'+n.t]&&t>=3&&r/t>=.8}
 const locked=i=>!S.pro&&i>0;
 function notes(){
  view(`${head('Syllabus notes','practice')}<p class="muted">Short notes for each topic. Read a topic, then score 80% or more on its questions to master it. The first topic of every subject is free.</p>
  ${Object.keys(NOTES).map(s=>{const L=NOTES[s];return`<h3>${s} <small>${L.filter(n=>mastered(s,n)).length} of ${L.length} mastered</small></h3>${L.map((n,i)=>`<button class="row" data-note="${s}|${i}"><strong>${n.t}</strong><span>${locked(i)?'Pro':mastered(s,n)?'Mastered':S.read[s+'|'+n.t]?'Read':i?'Open':'Free'}</span></button>`).join('')}`}).join('')}
- <p class="muted">Notes for the other subjects are coming in updates.</p>`,'practice')}
+ <p class="muted">Study notes now cover all 16 supported subjects. Read a topic, then practise its related questions to strengthen your understanding.</p>`,'practice')}
 function note(s,i){
  if(locked(i))return pro();const n=NOTES[s][i];
  view(`${head(n.t,'notes')}<p class="tag">${s}</p>${n.body.map(p=>`<p>${p}</p>`).join('')}<button class="main" data-act="readdone" data-k="${s}|${i}">${S.read[s+'|'+n.t]?'Practise this topic':'Mark as read and practise'}</button>`,'practice')}
@@ -434,10 +498,15 @@ function reader(id,i){
 function progress(){
  const weak=Object.entries(S.topics).map(([k,[r,t]])=>[k,Math.round(r/t*100)]).filter(x=>x[1]<60).sort((a,b)=>a[1]-b[1]).slice(0,5);
  const avg=S.sp[1]?Math.round(S.sp[0]/S.sp[1]):0,pos=Math.min(avg/90,1)*100;
+ const subjectRows=SUBS.map(sub=>{let r=0,t=0;for(const [k,v] of Object.entries(S.topics)){if(k.startsWith(sub+' · ')){r+=v[0];t+=v[1]}}return{sub,r,t,p:t?Math.round(r/t*100):0}});
+ const attempted=subjectRows.reduce((a,x)=>a+x.t,0),bankTotal=SUBS.reduce((a,x)=>a+BANK[x].length,0);
  view(`<h1>Progress</h1><div class="stats"><div><b>${S.ans}</b>answered</div><div><b>${S.ans?Math.round(S.right/S.ans*100)+'%':'–'}</b>accuracy</div><div><b>${streak()}</b>streak</div></div>
- <h3>Answering speed</h3><div class="row spd"><div class="grow"><strong>${avg?avg+'s per question in your CBT mocks':'Sit a timed CBT to see your speed'}</strong><div class="track"><i style="left:${pos}%"></i></div><small>0s · 40s exam pace · 90s</small>${avg?`<small>${avg<=40?'Fast enough for the real exam: you would finish with time to spare.':'Slower than the exam pace of 40 seconds. Practise more mocks to speed up.'}</small>`:''}</div></div>
+ <h3>Question bank</h3><div class="row"><div><strong>${bankTotal} ATM practice questions</strong><small>Across ${SUBS.length} subjects · original practice content</small></div><span>${attempted} attempts</span></div>
+ <h3>Performance by subject</h3>${subjectRows.map(x=>`<div class="step-card"><div class="row" style="border:0;padding:0;margin:0"><strong>${x.sub}</strong><span>${x.t?x.p+'%':'Not attempted'}</span></div><small class="muted">${x.t?x.r+' correct out of '+x.t+' attempted':'Start a practice session to build your record.'}</small><i class="bar"><b style="width:${x.p}%"></b></i></div>`).join('')}
+ <h3>Answering speed</h3><div class="row spd"><div class="grow"><strong>${avg?avg+'s per question in your timed CBT practice':'Sit a timed CBT to see your speed'}</strong><div class="track"><i style="left:${pos}%"></i></div><small>0s · 40s average UTME pace · 90s</small>${avg?`<small>${avg<=40?'At or faster than the average UTME pace.':'Slower than the average UTME pace. Practise more timed sessions to improve.'}</small>`:''}</div></div>
  <h3>Topics to revise</h3>${weak.map(([k,p])=>`<div class="row"><strong>${k}</strong><span>${p}%</span></div>`).join('')||'<p class="muted">No weak topics yet.</p>'}
- <h3>Recent sessions</h3>${S.hist.map(h=>`<div class="row"><strong>${esc(h.t)}</strong><span>${h.pct}% · ${h.d}</span></div>`).join('')||'<p class="muted">Finish a practice to see it here.</p>'}`,'progress')}
+ <h3>Recent sessions</h3>${S.hist.map(h=>`<div class="row"><strong>${esc(h.t)}</strong><span>${h.pct}% · ${h.d}</span></div>`).join('')||'<p class="muted">Finish a practice session to see it here.</p>'}`,'progress')}
+
 function friends(){
  const t='Practise JAMB and SSCE questions with me on ATM JAMB/SSCE Master. Try it: '+location.href;
  view(`${head('Study with friends','home')}<p>JAMB prep is easier when you are not doing it alone. Invite classmates, compare scores and keep each other's streak alive.</p>
@@ -466,15 +535,18 @@ function jambPractice(){
  const subjects=SUBS.map(s=>`<option value="${esc(s)}" ${s===ENG?'selected':''}>${esc(s)}</option>`).join('');
  const years=Array.from({length:8},(_,i)=>2027-i).map(y=>`<option>${y}</option>`).join('');
  view(`${head('JAMB UTME Practice','home')}
- <div class="vault"><span class="pill">ATM JAMB PRACTICE</span><strong>Build confidence before your UTME.</strong><span>Practise original ATM questions by subject, review explanations and improve your speed.</span></div>
- <div class="notice"><b>Important:</b> Questions inside this practice bank are original ATM Practice Questions. They are not official JAMB past questions and are not labelled by historical year. The year selector below is for requesting or locating authorised past papers.</div>
- <h3>Choose a subject</h3>
+ <div class="vault"><span class="pill">ATM JAMB PRACTICE</span><strong>Build confidence before your UTME.</strong><span>Practise up to 30 questions per subject, learn from explanations and improve your speed.</span></div>
+ <div class="notice"><b>Question authenticity:</b> These are original ATM Practice Questions, not official JAMB past questions. Historical papers are only identified by year when their source and reuse permission are verified.</div>
+ <h3>Choose your practice session</h3>
  <label for="jambSubject">Subject</label><select id="jambSubject">${subjects}</select>
+ <label for="jambQuestionCount">Number of questions</label><select id="jambQuestionCount"><option value="10">10 questions</option><option value="20" selected>20 questions</option><option value="30">30 questions (full subject bank)</option></select>
  <label for="jambYear">Past-question year (for authorised resources)</label><select id="jambYear">${years}</select>
  <p class="muted">Use of English is compulsory in UTME. Candidates also select three other subjects according to the approved subject combination for their intended course. Confirm your combination in the current JAMB brochure.</p>
  <div class="card" style="padding:14px;margin:12px 0"><b>Available ATM practice questions</b><p id="jambCount" class="muted">Select a subject to see the available question count.</p><div class="pair"><button class="main" data-jambpractice="untimed">Start untimed practice</button><button class="soft" data-jambpractice="timed">Start timed practice</button></div></div>
- <h3>Need genuine past questions?</h3>
- <p class="muted">Use official examination information and reputable third-party study resources. Check the source, year, subject and permission before downloading or sharing any paper.</p>
+ <h3>Know the official UTME structure</h3>
+ <div class="stats"><div><b>180</b>questions</div><div><b>2 hrs</b>duration</div><div><b>4</b>subjects</div></div>
+ <p class="muted">The JAMB 2026 manual describes 60 Use of English questions and 40 questions in each of three other selected subjects. This app's current 10/20/30-question sessions are practice sessions, not a full 180-question official examination simulation. Check the current year's JAMB notice for any updates.</p>
+ <h3>Official and external resources</h3>
  ${link('https://www.jamb.gov.ng/','Official JAMB website','soft')}
  ${link('https://ibass.jamb.gov.ng/','Official JAMB IBASS syllabus and subject information','soft')}
  ${link('https://studentfirst.ng/jamb/past-questions-pdf','StudentFirst JAMB past-question resources (external)','soft')}
@@ -487,10 +559,11 @@ function jambPractice(){
  ${link('https://neco.gov.ng/','Official NECO website','soft')}
  <p class="footnote">External links are provided for convenience. ATM Digital Solutions does not claim ownership of third-party materials. Availability and reuse permissions are controlled by their publishers.</p>
  <button class="soft wide" data-go="archive">Open year-by-year past-question request page</button>`,'home');
- const sel=document.getElementById('jambSubject'),count=document.getElementById('jambCount');
- const update=()=>{const s=sel.value;count.textContent=`${BANK[s]?.length||0} original ATM questions available for ${s}.`};
+ const sel=document.getElementById('jambSubject'),count=document.getElementById('jambCount'),num=document.getElementById('jambQuestionCount');
+ const update=()=>{const s=sel.value;count.textContent=`${BANK[s]?.length||0} original ATM questions available for ${s}. You can select up to ${Math.min(30,BANK[s]?.length||0)} for this session.`};
  sel.addEventListener('change',update);update();
 }
+
 function archive(){
  view(`${head('Past-question archive','home')}<div class="vault"><span class="pill">HISTORICAL QUESTION LIBRARY</span><strong>JAMB • WAEC • NECO</strong><span>Find papers by exam, year and subject as verified collections become available.</span></div>
  <label for="archiveExam">Examination</label><select id="archiveExam"><option>JAMB UTME</option><option>WAEC WASSCE</option><option>NECO SSCE</option><option>NABTEB</option></select>
@@ -535,62 +608,64 @@ function more(){
  <button class="row" data-go="privacy"><strong>Privacy policy</strong><span>›</span></button>
  <button class="row" data-act="exportData"><strong>Back up my progress</strong><span>Download ›</span></button><label class="row" for="restoreFile"><strong>Restore progress backup</strong><span>Select file ›</span></label><input id="restoreFile" type="file" accept="application/json,.json" hidden>`,'more')}
 
-function cbtguide(){view(`${head('How to Use a Computer for CBT','home')}
- <div class="vault"><span class="pill">BEGINNER FRIENDLY</span><strong>You do not need advanced computer skills to take a CBT.</strong><span>Learn the basic mouse, keyboard and examination steps. Practise calmly until they become familiar.</span></div>
- <h3>1. Know the computer parts</h3>
- <section class="card" style="padding:12px;margin:10px 0"><b>Picture 1: A complete desktop computer</b>
+function cbtguide(){
+ S.hallChecklist=S.hallChecklist||{};
+ const checks=[
+ ['slip','I have checked my examination e-slip for the correct centre and session.'],
+ ['time','I know the reporting time printed on my e-slip and will arrive on time.'],
+ ['practice','I have practised moving the mouse pointer and left-clicking once.'],
+ ['keyboard','I can identify A, B, C, D, P, N, R, S, Y and the arrow keys.'],
+ ['screen','I understand the timer, question area, question numbers and navigation buttons.'],
+ ['rules','I have read the current JAMB instructions about prohibited items and conduct.'],
+ ['submit','I understand that final submission may be irreversible.']
+ ];
+ const checked=checks.filter(([k])=>S.hallChecklist[k]).length;
+ view(`${head('JAMB CBT Hall & Computer Training','home')}
+ <div class="vault"><span class="pill">COMPLETE BEGINNER TRAINING</span><strong>Learn what to do before and inside the CBT hall.</strong><span>Understand the workstation, practise with a sample CBT screen, watch a video lesson and learn the official keyboard controls.</span></div>
+ <div class="notice"><b>Important distinction:</b> The walkthrough below is based on JAMB's published 2026 manuals. It is a learning guide, not a promise that every centre's screen looks exactly the same. Follow the instructions displayed at your assigned centre and directions from authorised officials.</div>
+ <h3>1. What a CBT workstation looks like</h3>
+ <section class="card" style="padding:12px;margin:10px 0"><b>Desktop computer parts</b>
  <svg viewBox="0 0 720 300" role="img" aria-label="Illustration of desktop computer showing monitor, system unit, keyboard and mouse" style="width:100%;height:auto;display:block;color:var(--ink)">
- <rect x="90" y="25" width="330" height="190" rx="12" fill="#dce8f7" stroke="#18366d" stroke-width="5"/><rect x="108" y="43" width="294" height="151" rx="5" fill="#163b78"/><rect x="128" y="62" width="254" height="113" rx="5" fill="#f4f8ff"/><rect x="145" y="80" width="218" height="16" rx="4" fill="#b9cbe6"/><rect x="145" y="108" width="145" height="10" rx="4" fill="#d3deee"/><rect x="145" y="129" width="180" height="10" rx="4" fill="#d3deee"/><path d="M255 215v28m-55 0h110" stroke="#18366d" stroke-width="9" stroke-linecap="round"/>
- <rect x="470" y="50" width="125" height="205" rx="10" fill="#cbd5e1" stroke="#18366d" stroke-width="5"/><rect x="485" y="66" width="95" height="160" rx="5" fill="#eaf0f8" stroke="#64748b" stroke-width="3"/><circle cx="532" cy="239" r="5" fill="#18366d"/>
- <rect x="110" y="255" width="290" height="28" rx="6" fill="#cbd5e1" stroke="#18366d" stroke-width="3"/>{/* keyboard keys */}<path d="M128 264h12m10 0h12m10 0h12m10 0h12m10 0h12m10 0h12m10 0h12m10 0h12m10 0h12m10 0h12m10 0h12m10 0h12" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
- <path d="M630 260c-23-2-31-20-25-37 6-16 26-20 40-8 13 12 11 31 2 42-5 6-10 5-17 3z" fill="#dbeafe" stroke="#18366d" stroke-width="4"/><path d="M641 219v22" stroke="#18366d" stroke-width="3"/>
- <g font-size="18" font-weight="700" fill="currentColor"><text x="255" y="17" text-anchor="middle">MONITOR</text><text x="532" y="32" text-anchor="middle">SYSTEM UNIT</text><text x="255" y="299" text-anchor="middle">KEYBOARD</text><text x="655" y="291" text-anchor="middle">MOUSE</text></g>
- </svg><p class="muted">The monitor displays the CBT questions. The system unit runs the computer. Use the keyboard or mouse to answer. Do not unplug or open any computer equipment.</p></section>
- <section class="card" style="padding:12px;margin:10px 0"><b>Picture 2: Parts of a mouse</b>
- <svg viewBox="0 0 720 220" role="img" aria-label="Mouse illustration labelled left button, right button and scroll wheel" style="width:100%;height:auto;display:block">
- <path d="M300 28c-60 0-96 44-96 105v20c0 35 43 52 96 52s96-17 96-52v-20c0-61-36-105-96-105z" fill="#dbeafe" stroke="#18366d" stroke-width="5"/><path d="M300 28v86m-96 0h192" stroke="#18366d" stroke-width="4"/><rect x="286" y="47" width="28" height="38" rx="10" fill="#94a3b8" stroke="#18366d" stroke-width="3"/><g stroke="#18366d" stroke-width="3" fill="none"><path d="M245 54H100V30"/><path d="M355 54h155V30"/><path d="M300 68h0V8"/></g><g font-size="21" font-weight="700" fill="#18366d"><text x="90" y="22">LEFT BUTTON</text><text x="520" y="22">RIGHT BUTTON</text><text x="300" y="205" text-anchor="middle">SCROLL WHEEL</text></g><path d="M300 88v78" stroke="#18366d" stroke-width="3" stroke-dasharray="5 5"/></svg>
- <p class="muted">Left-click once to select an answer. The right button is rarely needed in CBT. Roll the wheel to scroll through a long passage.</p></section>
- <section class="card" style="padding:12px;margin:10px 0"><b>Picture 3: Important keyboard keys</b>
- <svg viewBox="0 0 720 245" role="img" aria-label="Keyboard diagram highlighting A B C D, P N R S Y and arrow keys" style="width:100%;height:auto;display:block">
- <rect x="25" y="18" width="670" height="205" rx="14" fill="#e2e8f0" stroke="#18366d" stroke-width="4"/>
- <g font-size="18" font-weight="700" text-anchor="middle"><g fill="#fff" stroke="#64748b" stroke-width="2">
- <rect x="48" y="38" width="48" height="42" rx="6"/><rect x="106" y="38" width="48" height="42" rx="6"/><rect x="164" y="38" width="48" height="42" rx="6"/><rect x="222" y="38" width="48" height="42" rx="6"/><rect x="280" y="38" width="48" height="42" rx="6"/><rect x="338" y="38" width="48" height="42" rx="6"/><rect x="396" y="38" width="48" height="42" rx="6"/><rect x="454" y="38" width="48" height="42" rx="6"/><rect x="512" y="38" width="48" height="42" rx="6"/><rect x="570" y="38" width="48" height="42" rx="6"/>
- <rect x="65" y="94" width="48" height="42" rx="6"/><rect x="123" y="94" width="48" height="42" rx="6"/><rect x="181" y="94" width="48" height="42" rx="6"/><rect x="239" y="94" width="48" height="42" rx="6"/><rect x="297" y="94" width="48" height="42" rx="6"/><rect x="355" y="94" width="48" height="42" rx="6"/><rect x="413" y="94" width="48" height="42" rx="6"/><rect x="471" y="94" width="48" height="42" rx="6"/>
- <rect x="135" y="150" width="340" height="42" rx="6"/></g><g fill="#173d78"><text x="72" y="66">A</text><text x="130" y="66">B</text><text x="188" y="66">C</text><text x="246" y="66">D</text><text x="304" y="66">P</text><text x="362" y="66">N</text><text x="420" y="66">R</text><text x="478" y="66">S</text><text x="536" y="66">Y</text><text x="594" y="66">↑</text><text x="89" y="122">←</text><text x="147" y="122">→</text><text x="205" y="122">↓</text><text x="263" y="122">ENTER</text><text x="321" y="178">SPACEBAR</text></g></g>
- </svg><p class="muted">A/B/C/D select answers. P goes to the previous question; N goes to the next. R returns if S was pressed by mistake; S requests submission; Y confirms submission. Arrow keys may also navigate or scroll as shown in the official manual. Read your exam screen's instructions first.</p></section>
- <section class="card" style="padding:12px;margin:10px 0"><b>Picture 4: What a CBT screen may look like</b>
- <svg viewBox="0 0 720 310" role="img" aria-label="Sample CBT screen with timer, question, answer options, question map and navigation buttons" style="width:100%;height:auto;display:block">
- <rect x="20" y="15" width="680" height="280" rx="12" fill="#f8fafc" stroke="#18366d" stroke-width="4"/><rect x="20" y="15" width="680" height="40" rx="10" fill="#173d78"/><text x="42" y="42" fill="#fff" font-size="19" font-weight="700">ATM PRACTICE CBT — SAMPLE SCREEN</text><rect x="560" y="22" width="118" height="27" rx="6" fill="#fff"/><text x="619" y="42" text-anchor="middle" font-size="16" font-weight="700" fill="#173d78">TIME 12:45</text>
- <text x="45" y="85" font-size="18" font-weight="700" fill="#173d78">Question 1 of 20</text><text x="45" y="118" font-size="18" fill="#0f172a">Which device displays text and pictures?</text>
- <g font-size="17" fill="#0f172a"><rect x="45" y="135" width="390" height="31" rx="5" fill="#e2e8f0"/><text x="58" y="157">A. Monitor</text><rect x="45" y="173" width="390" height="31" rx="5" fill="#e2e8f0"/><text x="58" y="195">B. Mouse</text><rect x="45" y="211" width="390" height="31" rx="5" fill="#e2e8f0"/><text x="58" y="233">C. Keyboard</text><rect x="45" y="249" width="390" height="31" rx="5" fill="#e2e8f0"/><text x="58" y="271">D. Speaker</text></g>
- <rect x="470" y="73" width="205" height="164" rx="8" fill="#eaf0f8" stroke="#94a3b8" stroke-width="2"/><text x="572" y="98" text-anchor="middle" font-size="17" font-weight="700" fill="#173d78">QUESTION MAP</text>
- <g fill="#fff" stroke="#64748b"><rect x="488" y="112" width="38" height="30" rx="4"/><rect x="535" y="112" width="38" height="30" rx="4"/><rect x="582" y="112" width="38" height="30" rx="4"/><rect x="629" y="112" width="30" height="30" rx="4"/><rect x="488" y="151" width="38" height="30" rx="4"/><rect x="535" y="151" width="38" height="30" rx="4"/><rect x="582" y="151" width="38" height="30" rx="4"/><rect x="629" y="151" width="30" height="30" rx="4"/></g><g font-size="14" text-anchor="middle" fill="#173d78"><text x="507" y="132">1</text><text x="554" y="132">2</text><text x="601" y="132">3</text><text x="644" y="132">4</text><text x="507" y="171">5</text><text x="554" y="171">6</text><text x="601" y="171">7</text><text x="644" y="171">8</text></g>
- <rect x="470" y="250" width="91" height="30" rx="5" fill="#dbeafe"/><text x="515" y="271" text-anchor="middle" font-size="15" fill="#173d78">PREVIOUS</text><rect x="570" y="250" width="105" height="30" rx="5" fill="#173d78"/><text x="622" y="271" text-anchor="middle" font-size="15" fill="#fff">NEXT</text>
- </svg><p class="muted">This is an original illustration of common CBT elements, not a screenshot of JAMB's official examination software.</p></section>
- <section class="card" style="padding:12px"><p><b>Monitor:</b> the screen where you see the questions and instructions.</p><p><b>System unit:</b> the main computer box. You normally do not need to touch it during an examination.</p><p><b>Keyboard:</b> the board with letters, numbers and special keys used for typing and shortcuts.</p><p><b>Mouse:</b> the small hand-held device used to move the pointer and click options.</p><p><b>Ports:</b> sockets on the system unit for approved accessories such as a keyboard, mouse or USB device. Do not plug in or remove cables during an examination unless an official instructs you.</p><p><b>Headphones:</b> only use them if an authorised practice activity requires them; follow the examination centre's instructions.</p></section>
- <h3>2. How to use the mouse</h3>
- <ol class="ticks"><li>Place the mouse on a flat surface and hold it gently.</li><li>Move the mouse slowly; the arrow on the screen (pointer) will move too.</li><li><b>Left-click:</b> press the left button once to select an answer or open a button.</li><li><b>Double-click:</b> press the left button twice quickly; mainly used to open files or icons on a desktop. It is usually not needed to answer CBT questions.</li><li><b>Right-click:</b> opens a menu in normal computer use. You rarely need it during CBT.</li><li><b>Scroll wheel:</b> roll the wheel up or down to move through long passages or pages.</li><li>Do not click repeatedly or drag unless the screen asks you to.</li></ol>
- <h3>3. Important keyboard keys</h3>
- <div class="table-wrap"><table><tr><th>Key</th><th>What it does</th></tr><tr><td><b>A, B, C, D</b></td><td>Selects answer option A, B, C or D where keyboard shortcuts are enabled.</td></tr><tr><td><b>N</b></td><td>Moves to the next question on JAMB's supported keyboard layout.</td></tr><tr><td><b>P</b></td><td>Returns to the previous question on JAMB's supported keyboard layout.</td></tr><tr><td><b>← / →</b></td><td>May move to previous/next question on supported interfaces.</td></tr><tr><td><b>↑ / ↓</b></td><td>Scrolls up/down in a passage where supported.</td></tr><tr><td><b>Backspace</b></td><td>Deletes the character before the cursor when typing in a text field.</td></tr><tr><td><b>Enter</b></td><td>Confirms or opens a highlighted control in some screens.</td></tr><tr><td><b>Spacebar</b></td><td>Creates a space when typing.</td></tr><tr><td><b>S / Y</b></td><td>Some JAMB keyboard layouts use S to request submission and Y to confirm. Be very careful: final submission may be irreversible.</td></tr></table></div>
- <div class="notice"><b>Important:</b> Keyboard shortcuts can differ by examination software and session. Read the instructions shown on your actual exam screen. Never press S or confirm submission with Y until you have checked all your answers and are certain you want to finish.</div>
- <h3>4. How to start a CBT practice session</h3>
- <ol class="ticks"><li>Sit comfortably and adjust the chair and screen so you can see clearly.</li><li>Listen to the supervisor or read the on-screen instructions.</li><li>Enter only the login details provided for that practice session. Check your name and subject details if shown.</li><li>Read the instructions before clicking <b>Start Exam</b>.</li><li>When the questions appear, read each one carefully before choosing an answer.</li><li>Click one answer option, or use A/B/C/D if the software supports keyboard selection.</li><li>Use Next and Previous, or the supported keyboard keys, to move between questions.</li><li>Use the question number panel to revisit questions where the system provides one.</li><li>Review unanswered or doubtful questions before submitting.</li><li>Submit only when you are ready and follow the confirmation prompt.</li></ol>
- <h3>5. Understand the CBT screen</h3>
- <ul class="ticks"><li><b>Timer:</b> shows the time remaining. Check it regularly without panicking.</li><li><b>Question area:</b> displays the question and answer options.</li><li><b>Question number/map:</b> helps you see your position and move to a question directly, if available.</li><li><b>Next / Previous:</b> moves between questions.</li><li><b>Calculator:</b> use only the calculator supplied or enabled by the examination system. Do not assume a personal calculator is allowed.</li><li><b>Submit / End Exam:</b> finishes your test. Check your answers first.</li></ul>
- <h3>6. Smart examination tips</h3>
- <ul class="ticks"><li>Answer the questions you know first, then return to difficult ones if time allows.</li><li>Do not spend too long on one question.</li><li>Read words such as <b>NOT, EXCEPT, BEST</b> and <b>LEAST</b> carefully.</li><li>For comprehension, scroll carefully and keep your place in the passage.</li><li>Keep track of unanswered questions using the question map, if available.</li><li>Do not panic if you make a mistake; use Previous or the question map to correct it before final submission.</li><li>Do not assume an answer is saved until the software indicates it or you move on as instructed.</li><li>Follow all invigilator instructions and examination rules.</li></ul>
- <h3>7. Basic computer practice checklist</h3>
- <section class="card" style="padding:12px"><p>Practise these skills until you can do them without fear:</p><ul class="ticks"><li>Move the mouse pointer to a target.</li><li>Left-click an answer once.</li><li>Scroll up and down a passage.</li><li>Find letters and numbers on the keyboard.</li><li>Use Backspace, Enter and Spacebar.</li><li>Move to Next and Previous questions.</li><li>Select A, B, C or D using the supported keyboard keys.</li><li>Read a timer and review a question map.</li><li>Complete a full timed mock and submit carefully.</li></ul></section>
- <h3>8. Interactive computer skills simulator</h3>
- <p class="muted">Try these guided activities on your phone or computer. They imitate common CBT actions; the real examination software may look different.</p>
- <button class="main wide" data-act="simStart">Start interactive practice</button>
- <h3>9. Practise with us at our shop</h3>
- <div class="vault"><span class="pill">PRACTICAL CBT TRAINING</span><strong>A S DANYARO INTERNET CAFE AND GRAPHICS DESIGN</strong><p>Are you not familiar with using a computer for CBT? If you want to practise, you can visit our shop. Get familiar with the computer, mouse, keyboard and CBT practice process.</p><p><b>Address:</b><br>Malumfashi LGA, opposite Nana Babajo College of Nursing Sciences Satellite Campus, MLF.</p><p><b>Contact:</b> 08064841066</p></div>
+ <rect x="90" y="25" width="330" height="190" rx="12" fill="#dce8f7" stroke="#18366d" stroke-width="5"/><rect x="108" y="43" width="294" height="151" rx="5" fill="#163b78"/><rect x="128" y="62" width="254" height="113" rx="5" fill="#f4f8ff"/><rect x="145" y="80" width="218" height="16" rx="4" fill="#b9cbe6"/><rect x="145" y="108" width="145" height="10" rx="4" fill="#b9cbe6"/><rect x="145" y="128" width="190" height="10" rx="4" fill="#b9cbe6"/><path d="M255 215v28m-55 0h110" stroke="#18366d" stroke-width="8" stroke-linecap="round"/><rect x="470" y="45" width="125" height="190" rx="10" fill="#cbd5e1" stroke="#18366d" stroke-width="5"/><circle cx="532" cy="204" r="5" fill="#0f7a43"/><rect x="112" y="255" width="300" height="25" rx="7" fill="#cbd5e1" stroke="#18366d" stroke-width="3"/><path d="M126 263h270M126 271h270" stroke="#64748b" stroke-width="3"/><path d="M635 250c-24 0-34 18-34 30 0 12 10 15 34 15s34-3 34-15c0-12-10-30-34-30z" fill="#e2e8f0" stroke="#18366d" stroke-width="3"/><path d="M635 251v16" stroke="#18366d" stroke-width="3"/><g fill="currentColor" font-size="17" font-weight="700"><text x="255" y="18" text-anchor="middle">MONITOR</text><text x="532" y="30" text-anchor="middle">SYSTEM UNIT</text><text x="260" y="298" text-anchor="middle">KEYBOARD</text><text x="635" y="240" text-anchor="middle">MOUSE</text></g>
+ </svg><p class="muted">The monitor displays the questions. The system unit runs the computer. The keyboard and mouse are the main input devices. In the examination, do not touch cables or the system unit.</p></section>
+ <h3>2. Learn the mouse</h3>
+ <section class="card" style="padding:12px"><b>Mouse controls</b><svg viewBox="0 0 720 240" role="img" aria-label="Mouse diagram labelling left button, right button and scroll wheel" style="width:100%;height:auto;display:block"><path d="M260 35c-75 0-110 55-110 115v25c0 38 42 55 110 55s110-17 110-55v-25c0-60-35-115-110-115z" fill="#e7edf7" stroke="#18366d" stroke-width="6"/><path d="M260 36v98M260 36c-42 0-78 23-95 59h95zM260 36c42 0 78 23 95 59h-95z" fill="#c5d5ed" stroke="#18366d" stroke-width="4"/><rect x="248" y="73" width="24" height="55" rx="10" fill="#18366d"/><path d="M165 80H45M355 80h310M260 130v83" stroke="#18366d" stroke-width="3"/><g font-size="20" font-weight="700" fill="#18366d"><text x="42" y="65">LEFT BUTTON</text><text x="665" y="65" text-anchor="end">RIGHT BUTTON</text><text x="260" y="235" text-anchor="middle">SCROLL WHEEL</text></g></svg>
+ <ol class="ticks"><li>Rest your hand gently on the mouse.</li><li>Move it slowly; watch the pointer move on the monitor.</li><li>Place the pointer over an answer and press the left button once.</li><li>Use the wheel to scroll through a long passage when needed.</li><li>The right button normally is not needed to answer CBT questions.</li></ol></section>
+ <h3>3. Keyboard keys used in JAMB CBT</h3>
+ <div class="card" style="padding:12px"><p><span class="keycap">A</span><span class="keycap">B</span><span class="keycap">C</span><span class="keycap">D</span> Select answer options A–D.</p><p><span class="keycap">N</span> Next question · <span class="keycap">P</span> Previous question.</p><p><span class="keycap">←</span><span class="keycap">→</span> Previous/next question on supported layouts.</p><p><span class="keycap">↑</span><span class="keycap">↓</span> Scroll a passage where supported.</p><p><span class="keycap">R</span> Return if S was pressed in error · <span class="keycap">S</span> Request submission · <span class="keycap">Y</span> Confirm submission.</p><div class="notice"><b>Submission warning:</b> The 2026 JAMB manual says a candidate cannot return after final submission. Do not press S and Y unless you have reviewed your answers and truly intend to finish. The exam screen's current instructions always take priority.</div></div>
+ <h3>4. What happens in the real JAMB examination hall?</h3>
+ <p class="muted">A candidate-focused summary of the official manual. The exact order of identity checks and local instructions is managed by examination officials.</p>
+ <div class="step-card"><span class="step-no">1</span><b>Check your e-slip and assigned centre.</b><p class="muted">Attend only the centre and session assigned to you. Arrive at the scheduled time printed on your examination notice.</p></div>
+ <div class="step-card"><span class="step-no">2</span><b>Follow entry and identity checks.</b><p class="muted">Cooperate with security and authorised officials. Follow their instructions for candidate identification and biometric verification. The 2026 manual lists items such as mobile phones, wristwatches, earpieces and storage devices among prohibited items, and says ordinary pencils are the only writing materials allowed. Check the latest JAMB notice for the current list.</p></div>
+ <div class="step-card"><span class="step-no">3</span><b>Go to the workstation assigned to you.</b><p class="muted">Sit where the officials direct you. Do not change computers or touch cables, network connections or equipment.</p></div>
+ <div class="step-card"><span class="step-no">4</span><b>Log in only when instructed.</b><p class="muted">The official 2026 manual states that the candidate's JAMB registration number is used as the access code. Enter it carefully when directed by the system or officials. Never share your access details.</p></div>
+ <div class="step-card"><span class="step-no">5</span><b>Read the candidate instruction page.</b><p class="muted">The official harmonised technical manual describes a page with candidate details, examination instructions and keyboard-use guidance. Check your displayed details and read all instructions before starting.</p></div>
+ <div class="step-card"><span class="step-no">6</span><b>Start the examination when ready.</b><p class="muted">The timer begins according to the examination system. Read each question carefully, select one of A–D, and use the supported navigation buttons or keys.</p></div>
+ <div class="step-card"><span class="step-no">7</span><b>Review and submit carefully.</b><p class="muted">Use the question map, Previous or Next controls where available. Submit only when you are sure. Once the official system confirms submission, you cannot return to change answers.</p></div>
+ <h3>5. Watch a computer/CBT demonstration</h3>
+ <p class="muted">This is an independent educational video about using a computer in a CBT exam; it is not produced by JAMB. Internet access is required to play it.</p>
+ <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/qJEdwP8mPCg" title="How to use a computer in a JAMB CBT exam — independent tutorial" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+ <a class="linkbtn" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=qJEdwP8mPCg">Open the video on YouTube if it does not play</a>
+ <h3>6. Practise on a sample CBT screen</h3>
+ <p class="muted">Try selecting answers, moving between questions, using the question map and submitting. This is an ATM training simulation, not JAMB's live examination software.</p>
+ <button class="main wide" data-act="hallStart">Start the realistic CBT screen practice</button>
+ <h3>7. If something goes wrong in the hall</h3>
+ <div class="notice"><b>If the screen freezes, the computer switches off, or the connection fails:</b><br>Stop clicking and calmly raise your hand. Notify the invigilator or authorised technical officer immediately. Do not unplug cables, restart the computer, move to another workstation or try to log in elsewhere by yourself. JAMB's 2026 manual assigns recovery/re-login and workstation changes to technical officials; it says candidates can continue from where they stopped after the issue is resolved.</div>
+ <h3>8. Your exam-day readiness checklist</h3>
+ <p class="muted">Tick each item as you prepare. Your checklist is saved on this device.</p>
+ <div class="row"><b>${checked} of ${checks.length} completed</b><span>${Math.round(checked/checks.length*100)}%</span></div><div class="meter"><i style="width:${checked/checks.length*100}%"></i></div>
+ <section class="card" style="padding:12px">${checks.map(([k,label])=>`<label class="readiness"><input type="checkbox" data-hall-check="${k}" ${S.hallChecklist[k]?'checked':''}><span>${label}</span></label>`).join('')}</section>
+ <h3>9. Practise in person</h3>
+ <div class="vault"><span class="pill">PRACTICAL CBT TRAINING</span><strong>A S DANYARO INTERNET CAFE AND GRAPHICS DESIGN</strong><p>Visit for guided practice using a desktop computer, mouse, keyboard and CBT practice software. Ask for a demonstration and practise until you are comfortable.</p><p><b>Address:</b><br>Malumfashi LGA, opposite Nana Babajo College of Nursing Sciences Satellite Campus, MLF.</p><p><b>Contact:</b> 08064841066</p></div>
  <a class="main linkbtn" href="tel:+2348064841066">Call A S Danyaro Internet Cafe: 08064841066</a>
  <a class="linkbtn" target="_blank" rel="noopener" href="https://wa.me/2348064841066?text=Hello%20A%20S%20Danyaro%20Internet%20Cafe%20and%20Graphics%20Design.%20I%20would%20like%20to%20ask%20about%20CBT%20computer%20practice.">WhatsApp to ask about CBT practice</a>
- <p class="footnote">This shop invitation is for learning and practice only. It is not a claim that the shop is an accredited JAMB examination centre. Sit official examinations only at the centre assigned/approved by the examination body.</p>
- <h3>Official JAMB guidance</h3><p class="muted">JAMB's 2026 training manual describes mouse selection and keyboard shortcuts for candidates. The actual exam screen instructions take priority.</p><a class="linkbtn" target="_blank" rel="noopener" href="https://www.jamb.gov.ng/PDFs/2026/2026%20TRAINING%20MANUAL%20%20final.pdf">Read JAMB 2026 training manual</a>
- <button class="main wide" data-go="mock">Start CBT practice in ATM Master</button>`,'home')}
+ <p class="footnote">This is an independent practice venue, not an accredited JAMB examination centre. Sit the official examination only at the centre assigned to you.</p>
+ <h3>10. Official JAMB documents</h3>
+ ${link('https://www.jamb.gov.ng/PDFs/2026/2026%20TRAINING%20MANUAL%20%20final.pdf','JAMB 2026 UTME manual','soft')}
+ ${link('https://jamb.gov.ng/PDFs/Harmonized%202026%20Technical%20Officer%20Manual.pdf','JAMB 2026 harmonised technical manual','soft')}
+ <button class="main wide" data-go="mock">Start ATM CBT practice</button>`,'home');
+ document.querySelectorAll('[data-hall-check]').forEach(input=>input.addEventListener('change',()=>{S.hallChecklist[input.dataset.hallCheck]=input.checked?1:0;save();cbtguide()}));
+}
 
 function about(){view(`${head('About','more')}<div class="brand"><img src="./atm-app-icon-192.png" alt="ATM logo" style="width:56px;height:56px;vertical-align:middle;border-radius:12px;margin-right:8px"> ATM JAMB/SSCE Master</div><p>Made by ATM Digital Solutions & Services.<br><b>Developer: Abdussalam Tahir Malumfashi</b><br><em>Learn • Collaborate • Achieve</em></p>
  <h3>Contact the developer</h3><p>Phone and WhatsApp: <b class="sel-text">08133515448</b></p>
@@ -610,6 +685,28 @@ const SIM_TASKS=[
 {title:'Use the question map',desc:'A question map lets you jump to a question number.',q:'Select the question number you were asked to open.',opts:['1','2','3','4'],correct:2,tip:'A question map can help you revisit unanswered questions.'},
 {title:'Submit carefully',desc:'Before ending a CBT, review your answers.',q:'What should you do before final submission?',opts:['Review answers and unanswered questions','Press keys randomly','Leave without checking','Switch off the computer'],correct:0,tip:'Review first, then submit only when you are ready.'}
 ];
+
+const HALL_QS=[
+ {q:'Which device is used to move the pointer and click an answer?',o:['Mouse','Speaker','Printer','Projector'],a:0,e:'A mouse controls the pointer and lets you select on-screen answers.'},
+ {q:'Which key selects option C when keyboard answer selection is enabled?',o:['A','B','C','D'],a:2,e:'The C key selects answer option C on the supported JAMB keyboard layout.'},
+ {q:'Which button normally moves you to the next question when using the mouse?',o:['Previous','Next','Power','Refresh'],a:1,e:'Use the on-screen Next button to move forward.'},
+ {q:'What should you do if the exam computer suddenly goes off?',o:['Unplug the cables','Move to another computer yourself','Raise your hand and notify the official','Leave the hall'],a:2,e:'Notify the invigilator or technical officer. Do not try to repair or move the workstation yourself.'},
+ {q:'What must you do before final submission?',o:['Review your answers','Press keys randomly','Switch off the monitor','Close the browser'],a:0,e:'Review your answers and unanswered questions. Final submission may be irreversible.'}
+];
+let HALL={i:0,answers:{},active:false,submitted:false,awaitConfirm:false};
+function hallScreen(){
+ const q=HALL_QS[HALL.i],done=Object.keys(HALL.answers).length;
+ if(HALL.submitted){const score=HALL_QS.filter((x,i)=>HALL.answers[i]===x.a).length;return view(`${head('CBT screen practice result','cbtguide')}<div class="score"><b>${score}/${HALL_QS.length}</b>Sample training score</div>${HALL_QS.map((x,i)=>`<section class="card" style="padding:12px;margin:9px 0"><b>${i+1}. ${x.q}</b><p>${HALL.answers[i]===x.a?'✓ Correct':'✗ Incorrect'} · Correct answer: ${'ABCD'[x.a]}. ${x.o[x.a]}</p><p class="muted">${x.e}</p></section>`).join('')}<button class="main wide" data-act="hallAgain">Practise this CBT screen again</button><button class="soft wide" data-go="cbtguide">Back to the computer guide</button>`,'home')}
+ HALL.active=true;
+ view(`${head('Sample CBT Examination Screen','cbtguide')}<div class="notice"><b>Training mode:</b> This is a fictional ATM practice screen for learning. It is not JAMB's official software and does not connect to JAMB systems.</div>
+ <div class="hall-screen"><div class="hall-top"><b>ATM CBT PRACTICE</b><b>DEMO SESSION</b><span>DEMO TIMER 05:00</span></div><div class="hall-body"><div class="row" style="margin:0 0 10px;background:#eaf0fa;color:#10234a"><b>Question ${HALL.i+1} of ${HALL_QS.length}</b><span>${done} answered</span></div><p style="font-weight:700">${q.q}</p>${q.o.map((o,n)=>`<button class="hall-opt ${HALL.answers[HALL.i]===n?'sel':''}" data-hall-answer="${n}"><b>${'ABCD'[n]}.</b><span>${o}</span></button>`).join('')}<p style="font-size:.82rem;color:#405579">Question map — green means answered.</p><div class="hall-grid">${HALL_QS.map((x,n)=>`<button data-hall-jump="${n}" class="${HALL.answers[n]!==undefined?'did':''} ${n===HALL.i?'now':''}">${n+1}</button>`).join('')}</div><div class="hall-actions"><button data-hall-nav="prev" ${HALL.i===0?'disabled':''}>Previous</button><button data-hall-nav="next">${HALL.i===HALL_QS.length-1?'Review answers':'Next'}</button></div><button class="main wide" data-act="hallSubmitAsk">Submit sample test</button></div></div>
+ <p class="muted">Keyboard practice: A/B/C/D select an answer; N or → moves forward; P or ← moves back. S opens a submission warning, Y confirms, and R cancels that warning.</p>
+ <button class="soft wide" data-go="cbtguide">Exit practice screen</button>`,'home');
+}
+function hallBegin(){HALL={i:0,answers:{},active:true,submitted:false,awaitConfirm:false};hallScreen()}
+function hallSubmitAsk(){HALL.awaitConfirm=true;if(Object.keys(HALL.answers).length<HALL_QS.length)return ask('Some sample questions are unanswered. Do you still want to submit this practice test?','Review submission','hallSubmitConfirm');return ask('Submit this sample test now? This is only a training simulation.','Confirm submission','hallSubmitConfirm')}
+function hallSubmitConfirm(){HALL.awaitConfirm=false;HALL.submitted=true;HALL.active=false;$('#ask').hidden=true;hallScreen()}
+
 function simulator(){const t=SIM_TASKS[SIM.step];if(!t)return view(`${head('Practice completed','cbtguide')}<div class="score"><b>${SIM.score}/5</b>Simulator score</div><p>You have completed all five computer/CBT activities.</p><button class="main wide" data-act="simAgain">Practise again</button><button class="linkbtn wide" data-go="cbtguide">Back to computer guide</button>`,'home');view(`${head('Interactive CBT practice','cbtguide')}<div class="row"><strong>Activity ${SIM.step+1} of 5</strong><span>Score ${SIM.score}/5</span></div><div class="meter"><i style="width:${SIM.step/5*100}%"></i></div><h3>${t.title}</h3><p>${t.desc}</p><section class="card" style="padding:14px"><p><b>${t.q}</b></p>${t.opts.map((o,i)=>`<button class="row" style="width:100%" data-sim="${i}">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}</section><p id="simFeedback" class="muted" aria-live="polite">Choose one answer to continue.</p><button class="main wide" data-act="simNext" disabled id="simContinue">Continue</button><button class="linkbtn wide" data-go="cbtguide">Exit simulator</button>`,'home')}
 
 let calc='';
@@ -625,8 +722,8 @@ document.addEventListener('input',e=>{if(e.target.id==='srch'){q=e.target.value.
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
  if(d.onb!==undefined){const n=+d.onb;if(n>2){S.onb=1;save();return setup()}return onb(n)}
- if(d.go)return ROUTE[d.go]();
- if(d.jambpractice){const s=$('#jambSubject')?.value||ENG;const qs=mix(all(s)).slice(0,20);if(d.jambpractice==='timed')return start('JAMB practice · '+s,qs,qs.length*40);return start('JAMB practice · '+s,qs)}
+ if(d.go){if(HALL.active)HALL.active=false;return ROUTE[d.go]()}
+ if(d.jambpractice){const s=$('#jambSubject')?.value||ENG,n=Math.max(1,Math.min(BANK[s]?.length||20,Number($('#jambQuestionCount')?.value)||20));const qs=mix(all(s)).slice(0,n);if(d.jambpractice==='timed')return start('JAMB practice · '+s,qs,qs.length*40);return start('JAMB practice · '+s,qs)}
  if(d.planmin){S.planMinutes=+d.planmin;save();return studyplan()}
  if(d.plandone){S.planDone=S.planDone||{};if(S.planDone[d.plandone])delete S.planDone[d.plandone];else S.planDone[d.plandone]=1;save();return studyplan()}
  if(d.cat){cat=d.cat;return ROUTE[page]()}
@@ -641,10 +738,16 @@ document.addEventListener('click',e=>{
  if(d.pick!==undefined){const x=T.qs[T.i];if(T.timed||x.pick===null){if(T.timed&&x.pick===null){const dt=(Date.now()-T.t0)/1000;if(dt<300){S.sp[0]+=dt;S.sp[1]++}}x.pick=x.o[+d.pick];saveSession();quiz()}return}
  if(d.jump!==undefined){T.i=+d.jump;saveSession();return quiz()}
  if(d.key){const k=d.key;if(k==='Close')return $('#calc').hidden=true;if(k==='C')calc='';else if(k==='=')calc=calculate(calc);else calc=(calc==='Error'?'':calc)+k;return drawCalc()}
+ if(d.hallAnswer!==undefined){if(HALL.active&&!HALL.submitted){HALL.answers[HALL.i]=+d.hallAnswer;return hallScreen()}}
+ if(d.hallJump!==undefined){if(HALL.active&&!HALL.submitted){HALL.i=+d.hallJump;return hallScreen()}}
+ if(d.hallNav){if(HALL.active&&!HALL.submitted){HALL.i=Math.max(0,Math.min(HALL_QS.length-1,HALL.i+(d.hallNav==='next'?1:-1)));return hallScreen()}}
  if(d.sim!==undefined){const task=SIM_TASKS[SIM.step],chosen=+d.sim;if(!task)return;document.querySelectorAll('[data-sim]').forEach(x=>x.disabled=true);const ok=chosen===task.correct;if(ok)SIM.score++;const f=document.getElementById('simFeedback');if(f)f.innerHTML=`<b style="color:${ok?'var(--good)':'var(--bad)'}">${ok?'Correct!':'Not quite.'}</b> ${task.tip}`;const n=document.getElementById('simContinue');if(n)n.disabled=false;return}
  const a=d.act;
  if(a==='skip'){S.onb=1;save();setup()}
  if(a==='simStart'||a==='simAgain'){SIM={step:0,score:0};return simulator()}
+ if(a==='hallStart'||a==='hallAgain')return hallBegin();
+ if(a==='hallSubmitAsk')return hallSubmitAsk();
+ if(a==='hallSubmitConfirm')return hallSubmitConfirm();
  if(a==='simNext'){SIM.step++;return simulator()}
  if(a==='seen'){S.seen=1;save();$('#ask').hidden=true}
  if(a==='done')done();
@@ -663,11 +766,25 @@ document.addEventListener('click',e=>{
  if(a==='end')finish();
  if(a==='quit')ask(T.timed?'Leave this exam? It will not be saved.':'Leave this session? Your answers so far will be saved.','Leave','leave');
  if(a==='leave'){clearInterval(timer);if(!T.timed)saveSession();$('#ask').hidden=$('#calc').hidden=true;home()}
- if(a==='no')$('#ask').hidden=true;
+ if(a==='no'){$('#ask').hidden=true;HALL.awaitConfirm=false}
  if(a==='mark'){const id=T.qs[T.i].id;S.marks=S.marks.includes(id)?S.marks.filter(x=>x!==id):[...S.marks,id];save();quiz()}
  if(a==='calc'){drawCalc();$('#calc').hidden=false}
  if(a==='theme'){const dark=S.theme?S.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;S.theme=dark?'light':'dark';save();theme()}
 });
+
+document.addEventListener('keydown',e=>{
+ if(!HALL.active||HALL.submitted)return;
+ const tag=(e.target&&e.target.tagName||'').toLowerCase();if(['input','textarea','select'].includes(tag))return;
+ const k=e.key.toLowerCase();
+ if(HALL.awaitConfirm&&!['y','r'].includes(k))return;
+ if(['a','b','c','d'].includes(k)){e.preventDefault();HALL.answers[HALL.i]=k.charCodeAt(0)-97;hallScreen();return}
+ if(k==='n'||e.key==='ArrowRight'){e.preventDefault();HALL.i=Math.min(HALL_QS.length-1,HALL.i+1);hallScreen();return}
+ if(k==='p'||e.key==='ArrowLeft'){e.preventDefault();HALL.i=Math.max(0,HALL.i-1);hallScreen();return}
+ if(k==='s'){e.preventDefault();HALL.awaitConfirm=true;hallSubmitAsk();return}
+ if(k==='r'&&HALL.awaitConfirm){e.preventDefault();HALL.awaitConfirm=false;$('#ask').hidden=true;return}
+ if(k==='y'&&HALL.awaitConfirm){e.preventDefault();hallSubmitConfirm();return}
+});
+
 theme();if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});!S.onb?onb():S.name&&S.subs.length?home():setup();
 </script>
 </body></html>

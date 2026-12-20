@@ -1,0 +1,32 @@
+ATM JAMB & SSCE MASTER — V12 IMPROVED CBT HALL TRAINING AND APP EXPERIENCE
+
+MAIN IMPROVEMENTS
+- Rebuilt the computer-training page as a step-by-step JAMB CBT hall learning centre.
+- Added a candidate-focused explanation of assigned centre/session, entry and identity checks, assigned workstation, candidate login, instruction page, examination start, navigation, review and final submission.
+- Added official 2026 JAMB keyboard guidance: A/B/C/D, P/N, R/S/Y and arrow keys, with an irreversible-submission warning.
+- Added an embedded independent computer/CBT tutorial video with a YouTube fallback link. Internet is required to stream it; the rest of the guide remains available offline.
+- Added a realistic interactive sample CBT screen with answer selection, question map, previous/next navigation, keyboard shortcuts, submission confirmation and explanations.
+- Added an exam-day readiness checklist saved locally on the learner's device.
+- Expanded topic-based study notes to cover all 16 subjects, linked to the corresponding question-bank topics.
+- Added official JAMB 2026 UTME structure reference: 60 Use of English + 40 each for three other subjects, 180 total, two hours. The app clearly explains its shorter practice sessions are not a full official-length simulation.
+- JAMB subject practice now lets learners choose 10, 20 or 30 questions per session.
+- Corrected wording that could imply the current app's selected-question mock is a full official UTME simulation.
+- Added advice for computer failure/network issues based on the JAMB 2026 manual: alert the invigilator/technical officer; do not unplug, restart or move computers independently.
+- Retained the exact practice venue name: A S DANYARO INTERNET CAFE AND GRAPHICS DESIGN. It remains clearly labelled as an independent practice venue, not an accredited JAMB exam centre.
+
+PRESERVED
+- All 480 V11 original ATM Practice Questions (30 per each of 16 subjects).
+- Existing subject notes, timed practice, bookmarks, missed-question practice, progress history, study planner, books library, computer illustrations, PWA icons and offline learning.
+- Local backup/restore and existing learner preferences.
+- Paystack remains planned only; no live checkout or backend is claimed.
+
+CONTENT SOURCES
+- JAMB 2026 Manual for Officials of UTME: https://www.jamb.gov.ng/PDFs/2026/2026%20TRAINING%20MANUAL%20%20final.pdf
+- JAMB 2026 Harmonized Technical Officer Manual: https://jamb.gov.ng/PDFs/Harmonized%202026%20Technical%20Officer%20Manual.pdf
+- Independent video tutorial: https://www.youtube.com/watch?v=qJEdwP8mPCg
+
+IMPORTANT
+The sample CBT interface is an ATM training simulation, not a screenshot or replica of JAMB's live examination software. The embedded video is independently produced and is not an official JAMB video. Actual instructions at the assigned centre and current JAMB notices take priority.
+
+UPLOAD
+Extract the ZIP and upload all files inside ATM-JAMB-SSCE-Master-V12 to the repository root, replacing previous versions. Do not upload the containing folder as a nested folder.
